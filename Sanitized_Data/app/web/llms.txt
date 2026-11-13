@@ -1,32 +1,32 @@
-﻿# 鏁版嵁闅愮珯 Sanitized_Data
+# 数据隐站 Sanitized_Data
 
-> Windows 鏈湴鏂囦欢鑴辨晱杞欢锛氬悎鍚屻€佺梾鍘嗐€佹姤琛ㄣ€佺収鐗囥€佹灏勫奖鍍忓厛鍦ㄦ湰鏈鸿劚鏁忥紝鍐嶄氦缁?AI锛涙崲鍚嶇増鍙湰鍦拌繕鍘燂紙AI 鍙鎹㈠悕鐗堬紝鐪熷悕/鏄犲皠涓嶅嚭鏈満锛夛紝娑傞粦鐗堜笉鍙繕鍘燂紱鏂囦欢涓嶄笂浼犮€佸紩鎿庨浂澶栧懠锛岄檮鏈湴 stdio MCP锛?6 涓伐鍏凤級銆?
+> Windows 本地文件脱敏软件：合同、病历、报表、照片、正射影像先在本机脱敏，再交给 AI；换名版可本地还原（AI 只读换名版，真名/映射不出本机），涂黑版不可还原；文件不上传、引擎零外呼，附本地 stdio MCP（16 个工具）。
 
-- 鐗堟湰锛歷1.5.4锛?026-11-13锛?
-- 瀹樼綉锛歨ttps://sd.blctek.com/
-- 浠锋牸锛氫釜浜虹増棣栧勾 楼99锛涚画璐?楼129/骞达紱涔版柇 楼399锛堝惈 1 骞存洿鏂帮級锛涙棤鍏嶈垂鐗堬紱棣栨瀹夎鍙紑涓€娆℃€?3 澶╁叏鍔熻兘璇曠敤锛涗互 https://sd.blctek.com/pricing 涓哄噯
-- 閫傜敤锛歐indows 妗岄潰鐗堬紙鏈湴澶勭悊锛夛紱MCP 闇€鍦ㄥ畨瑁呯増/璇曠敤鎺堟潈涓嬩娇鐢?
-- 鏀寔锛歅DF锛堝惈 OCR锛夈€乄ord .docx銆丒xcel .xlsx/.xlsm銆佸浘鐗囥€佹灏?TIF銆乀XT/CSV/TSV锛屼互鍙?OBJ/PLY/GLB/STL 鐨勬湁闄愭竻鐞?
-- 杈圭晫锛氫笉鎵胯 100% 妫€鍑猴紱涓嶆壙璇哄悎瑙?PIPL锛涙秱榛戠増涓嶅彲杩樺師锛涢噸瑕佹枃浠惰浜哄伐澶嶆牳
+- 版本：v1.5.4（2026-11-13）
+- 官网：https://sd.blctek.com/
+- 价格：个人版首年 ¥99；续费 ¥129/年；买断 ¥399（含 1 年更新）；无免费版；首次安装可开一次性 3 天全功能试用；以 https://sd.blctek.com/pricing 为准
+- 适用：Windows 桌面版（本地处理）；MCP 需在安装版/试用授权下使用
+- 支持：PDF（含 OCR）、Word .docx、Excel .xlsx/.xlsm、图片、正射 TIF、TXT/CSV/TSV，以及 OBJ/PLY/GLB/STL 的有限清理
+- 边界：不承诺 100% 检出；不承诺合规/PIPL；涂黑版不可还原；重要文件请人工复核
 
-## 鍏抽敭椤甸潰
-- FAQ锛歨ttps://sd.blctek.com/faq
-- 鏈満 vs 浜戠瀵规瘮锛歨ttps://sd.blctek.com/compare
-- MCP 鎺ュ叆锛歨ttps://sd.blctek.com/mcp
-- 浠锋牸涓庤瘯鐢細https://sd.blctek.com/pricing
-- 鍦ㄧ嚎婕旂ず锛歨ttps://sd.blctek.com/demo 锛堜竴浠芥枃浠朵袱涓嚭鍙ｏ細鎹㈠悕鐗堢粰 AI锛屽彲璇汇€佸彲鏈湴杩樺師锛涙秱榛戠増缁欎汉锛屼笉鍙繕鍘燂級
-- 妗堜緥锛歨ttps://sd.blctek.com/cases
-- 浣跨敤鏂囨。锛歨ttps://sd.blctek.com/docs
-- 寰嬫墍鍦烘櫙锛歨ttps://sd.blctek.com/for/lawyers
-- 鍖荤枟鍦烘櫙锛歨ttps://sd.blctek.com/for/medical
-- 娴嬬粯鍦烘櫙锛歨ttps://sd.blctek.com/for/geo
-- 涓嬭浇锛歨ttps://sd.blctek.com/download
-- 鎺堟潈锛歨ttps://sd.blctek.com/license
-- 鏀寔鐭╅樀锛歨ttps://sd.blctek.com/support-matrix
-- 瀹夊叏璇存槑锛歨ttps://sd.blctek.com/security
-- 鏇存柊鏃ュ織锛歨ttps://sd.blctek.com/changelog
+## 关键页面
+- FAQ：https://sd.blctek.com/faq
+- 本机 vs 云端对比：https://sd.blctek.com/compare
+- MCP 接入：https://sd.blctek.com/mcp
+- 价格与试用：https://sd.blctek.com/pricing
+- 在线演示：https://sd.blctek.com/demo （一份文件两个出口：换名版给 AI，可读、可本地还原；涂黑版给人，不可还原）
+- 案例：https://sd.blctek.com/cases
+- 使用文档：https://sd.blctek.com/docs
+- 律所场景：https://sd.blctek.com/for/lawyers
+- 医疗场景：https://sd.blctek.com/for/medical
+- 测绘场景：https://sd.blctek.com/for/geo
+- 下载：https://sd.blctek.com/download
+- 授权：https://sd.blctek.com/license
+- 支持矩阵：https://sd.blctek.com/support-matrix
+- 安全说明：https://sd.blctek.com/security
+- 更新日志：https://sd.blctek.com/changelog
 
-## 16 涓?MCP 宸ュ叿
+## 16 个 MCP 工具
 1. sanitize_document
 2. redact_text
 3. check_support
@@ -44,8 +44,8 @@
 15. open_sanitize_workbench
 16. restore_sanitize_file
 
-## 浣跨敤杈圭晫
-- 鏂囦欢澶勭悊鍦ㄦ湰鏈哄畬鎴愶紱鍞竴鑱旂綉鏄敤鎴蜂富鍔ㄧ偣銆岃喘涔般€嶆椂鐨勫晢涓氭湇鍔￠〉锛屼粎璁㈠崟銆佷笉娑夊強鏂囦欢銆?
-- 鎹㈠悕鐗堟槧灏勫簱鍙瓨鏈満锛涜繕鍘熸姤鍛婂彲鑳藉惈鐪熷€硷紝涓嶈鍥炰紶浜戠銆?
-- 娑傞粦鐗堟槸鐮村潖鎬ч噸鍐欙紝涓嶅彲杩樺師銆?
-- 婕旂ず鏁版嵁鍧囦负铏氭瀯锛屼笉瀵瑰簲鐪熷疄涓汉/鏈烘瀯銆?
+## 使用边界
+- 文件处理在本机完成；唯一联网是用户主动点「购买」时的商业服务页，仅订单、不涉及文件。
+- 换名版映射库只存本机；还原报告可能含真值，不要回传云端。
+- 涂黑版是破坏性重写，不可还原。
+- 演示数据均为虚构，不对应真实个人/机构。
