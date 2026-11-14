@@ -10,7 +10,9 @@ import mimetypes
 import os
 import re
 import shutil
+import socket
 import sys
+import threading
 import time
 import traceback
 import urllib.parse
@@ -872,13 +874,74 @@ class Handler(BaseHTTPRequestHandler):
 
 class QuietServer(ThreadingHTTPServer):
     """浏览器刷新/关页会触发 WinError 10054，socketserver 默认会打一整页堆栈。
-    那不是故障，这里静音；其它异常写日志。"""
+    那不是故障，这里静音；其它异常写日志。
+
+    同时负责「停服务就把端口还回去」：
+      * 记录所有已接受的连接（HTTP/1.1 是 keep-alive，不主动断就会一直挂着）
+      * 退出时 force_close_all() 强制断开
+      * server_close() 显式关闭监听套接字，不等进程被回收
+    这样 systemd restart / Ctrl+C / 直接 kill 之后，新进程可以立刻绑回原端口。
+    """
 
     daemon_threads = True
     # POSIX 上用 SO_REUSEADDR 便于 TIME_WAIT 后快速重启；Windows 的
     # SO_REUSEADDR 会允许与已监听端口重复绑定（端口冲突时误以为绑定成功），
     # 必须关闭，端口选择由 app.pick_port 先做 connect 探测。
     allow_reuse_address = (os.name != "nt")
+
+    def __init__(self, *args, **kwargs):
+        self._clients: set[socket.socket] = set()
+        self._clients_lock = threading.Lock()
+        super().__init__(*args, **kwargs)
+
+    # -- 连接登记 ----------------------------------------------------------
+    def get_request(self):
+        conn, addr = super().get_request()
+        with self._clients_lock:
+            self._clients.add(conn)
+        return conn, addr
+
+    def close_request(self, request):
+        with self._clients_lock:
+            self._clients.discard(request)
+        try:
+            super().close_request(request)
+        except OSError:
+            pass
+
+    def active_connections(self) -> int:
+        with self._clients_lock:
+            return len(self._clients)
+
+    # -- 关停 --------------------------------------------------------------
+    def force_close_all(self) -> int:
+        """强制断开所有活动连接（keep-alive 空闲连接也在内），返回断开数量。"""
+        with self._clients_lock:
+            conns = list(self._clients)
+            self._clients.clear()
+        for conn in conns:
+            try:
+                conn.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            try:
+                conn.close()
+            except OSError:
+                pass
+        return len(conns)
+
+    def release_listener(self) -> None:
+        """立刻关闭监听套接字，让端口马上可以被新进程绑定。"""
+        try:
+            self.socket.close()
+        except OSError:
+            pass
+
+    def server_close(self):
+        try:
+            super().server_close()
+        finally:
+            self.release_listener()
 
     def handle_error(self, request, client_address):
         exc = sys.exc_info()[1]

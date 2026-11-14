@@ -18,10 +18,18 @@ Environment=NO_BROWSER=1
 Environment=YINZHAN_LOG_LEVEL=INFO
 Environment=YINZHAN_LOG_KEEP_DAYS=30
 Environment=YINZHAN_LOG_HEARTBEAT_SEC=300
-# 只监听本机，由 nginx 反代对外提供 HTTPS
+# 只监听本机，由 nginx 反代对外提供 HTTPS。
+# 端口必须固定为 8760：服务模式下端口被占会直接报错退出（退出码 3），
+# 不会静默换到 8761 让 nginx 502。
 ExecStart=/opt/sanitized-data/start.sh --host 127.0.0.1 --port 8760
 Restart=on-failure
 RestartSec=3
+# 停止策略：SIGTERM 让服务自己断开活动连接并关闭监听套接字（端口立刻可复用）；
+# 20 秒还没退干净就 SIGKILL，由内核回收 fd 和端口，避免「端口没释放 → 新进程
+# 抢不到 8760 → 端口后移 → 整站 502」。
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=20
 # 加固：限制可写目录
 NoNewPrivileges=true
 PrivateTmp=true
