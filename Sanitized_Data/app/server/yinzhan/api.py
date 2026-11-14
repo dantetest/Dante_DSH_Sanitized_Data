@@ -655,6 +655,8 @@ class Handler(BaseHTTPRequestHandler):
         "cases/": "cases.html",
         "docs": "docs.html",
         "docs/": "docs.html",
+        "what-is": "what_is.html",
+        "what-is/": "what_is.html",
         "for/lawyers": "for_lawyers.html",
         "for/lawyers/": "for_lawyers.html",
         "for/medical": "for_medical.html",

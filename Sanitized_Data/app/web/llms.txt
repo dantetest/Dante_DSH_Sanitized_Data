@@ -14,6 +14,7 @@
 - 本机 vs 云端对比：https://sd.blctek.com/compare
 - MCP 接入：https://sd.blctek.com/mcp
 - 价格与试用：https://sd.blctek.com/pricing
+- 数据隐站是什么/不是什么：https://sd.blctek.com/what-is （产品全称 Sanitized_Data；不是 DataBorder、物理隔离数据隐站、网文换名或 ACG 涂黑）
 - 在线演示：https://sd.blctek.com/demo （一份文件两个出口：换名版给 AI，可读、可本地还原；涂黑版给人，不可还原）
 - 案例：https://sd.blctek.com/cases
 - 使用文档：https://sd.blctek.com/docs
