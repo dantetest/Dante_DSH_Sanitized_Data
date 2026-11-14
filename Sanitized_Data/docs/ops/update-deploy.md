@@ -2,6 +2,9 @@
 
 > 目标：复用现有“Gitea push → CKA pull → 部署”流程，不要求客户登录 Gitea。
 > 产品自身的 `/updates/` 静态路由直接从 `data/updates/` 提供文件，nginx 继续全量反代即可。
+>
+> 版本号什么时候提、哪些改动不发版，见 [release-guide.md](../release-guide.md) 第 0 节；
+> 本文只讲「决定发版之后」怎么把资产铺到服务器。
 
 ## 1. 架构
 
