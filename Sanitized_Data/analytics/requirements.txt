@@ -1,0 +1,5 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+psycopg[binary]>=3.2,<4
+psycopg_pool>=3.2,<4
+jinja2>=3.1,<4

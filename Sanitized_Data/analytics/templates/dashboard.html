@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>访问统计 · sd / buysd</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #fffdf8;
+      --ink: #1f2523;
+      --muted: #68716b;
+      --line: #ddd8cc;
+      --accent: #b04b2e;
+      --accent-soft: #f5dfd2;
+      --ok: #2d7250;
+      --shadow: 0 18px 50px rgba(49, 43, 31, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 450px at 10% -10%, #f0e3d2 0, transparent 60%),
+        radial-gradient(700px 380px at 100% 0, #e6ece2 0, transparent 55%),
+        var(--bg);
+      font: 14px/1.65 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    a { color: var(--accent); }
+    .wrap { width: min(1220px, calc(100% - 36px)); margin: 0 auto; padding: 28px 0 44px; }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+    .kicker { font: 600 11px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .17em; color: var(--accent); text-transform: uppercase; }
+    h1 { margin: 5px 0 3px; font-size: clamp(25px, 3vw, 38px); line-height: 1.08; letter-spacing: -.02em; }
+    .sub { color: var(--muted); margin: 0; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.6); font-size: 12px; color: var(--muted); }
+    .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    form.filters {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 253, 248, .82);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    label { display: grid; gap: 4px; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .03em; }
+    input, select, button { font: inherit; }
+    input, select {
+      width: 100%; min-height: 36px; padding: 7px 9px; border: 1px solid var(--line);
+      border-radius: 9px; background: #fff; color: var(--ink); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    button {
+      min-height: 36px; align-self: end; border: 0; border-radius: 9px; color: #fff;
+      background: var(--accent); font-weight: 700; cursor: pointer; padding: 7px 14px;
+    }
+    button:hover { filter: brightness(.94); }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .card { padding: 14px 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 8px 28px rgba(49,43,31,.045); }
+    .card .num { font: 700 clamp(23px, 2.5vw, 34px)/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.04em; }
+    .card .cap { margin-top: 7px; color: var(--muted); font-size: 12px; }
+    .card.service { display: flex; justify-content: space-between; align-items: center; }
+    .svg { display: flex; gap: 7px; align-items: end; height: 24px; }
+    .svg span { display: block; width: 5px; border-radius: 3px 3px 0 0; background: var(--accent); opacity: .7; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr); gap: 14px; align-items: start; }
+    .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+    .panel-head span { color: var(--muted); font-size: 11px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px 13px; text-align: left; border-bottom: 1px solid #efebe1; vertical-align: middle; }
+    th { color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .label { max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+    .bar { height: 7px; border-radius: 99px; background: #efe9dc; overflow: hidden; min-width: 80px; }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c66b45, #a63d22); }
+    .numcell { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
+    .muted { color: var(--muted); }
+    .empty { padding: 34px 16px; text-align: center; color: var(--muted); }
+    .daily { display: grid; gap: 7px; padding: 13px 15px 15px; }
+    .day { display: grid; grid-template-columns: 95px minmax(80px, 1fr) 54px; align-items: center; gap: 8px; font-size: 11px; }
+    .day .dbar { height: 6px; border-radius: 99px; background: #efe9dc; overflow: hidden; }
+    .day .dbar i { display: block; height: 100%; background: var(--ok); opacity: .75; border-radius: inherit; }
+    .day .dnum { text-align: right; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; color: var(--muted); font-size: 11px; }
+    .note { margin-top: 14px; padding: 11px 13px; border-left: 3px solid var(--accent); background: rgba(255,253,248,.7); color: var(--muted); font-size: 12px; border-radius: 0 8px 8px 0; }
+    @media (max-width: 980px) {
+      form.filters { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 22px); padding-top: 18px; }
+      form.filters { grid-template-columns: 1fr 1fr; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .card .num { font-size: 24px; }
+      .label { max-width: 180px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">ACCESS ANALYTICS</div>
+      <h1>sd / buysd 访问统计</h1>
+      <p class="sub">时间 · 服务 · 路径 · 来源 IP（已排除 127.0.0.1 / ::1）</p>
+    </div>
+    <div class="badge"><i></i> 本机只读面板</div>
+  </header>
+
+  <form class="filters" method="get" action="/">
+    <label>服务
+      <select name="service">
+        <option value="all" {% if service == 'all' %}selected{% endif %}>全部服务</option>
+        <option value="sd" {% if service == 'sd' %}selected{% endif %}>sd</option>
+        <option value="buysd" {% if service == 'buysd' %}selected{% endif %}>buysd</option>
+      </select>
+    </label>
+    <label>开始时间
+      <input type="datetime-local" name="start" value="{{ start_input }}">
+    </label>
+    <label>结束时间
+      <input type="datetime-local" name="end" value="{{ end_input }}">
+    </label>
+    <label>统计维度
+      <select name="group">
+        <option value="path" {% if group == 'path' %}selected{% endif %}>按路径</option>
+        <option value="ip" {% if group == 'ip' %}selected{% endif %}>按来源 IP</option>
+      </select>
+    </label>
+    <label>显示条数
+      <select name="limit">
+        {% for n in [20, 50, 100, 200] %}
+        <option value="{{ n }}" {% if limit == n %}selected{% endif %}>{{ n }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">应用筛选</button>
+  </form>
+
+  <section class="cards">
+    <div class="card">
+      <div class="num">{{ data.total.visits or 0 }}</div>
+      <div class="cap">访问量</div>
+    </div>
+    <div class="card">
+      <div class="num">{{ data.total.unique_ips or 0 }}</div>
+      <div class="cap">独立来源 IP</div>
+    </div>
+    <div class="card">
+      <div class="num">{{ data.total.unique_paths or 0 }}</div>
+      <div class="cap">独立路径</div>
+    </div>
+    <div class="card service">
+      <div>
+        <div class="num" style="font-size: 20px;">
+          {% for s in data.by_service %}{{ s.service }} {{ s.visits }}{% if not loop.last %} · {% endif %}{% else %}暂无数据{% endfor %}
+        </div>
+        <div class="cap">服务分布</div>
+      </div>
+      <div class="svg" aria-hidden="true">
+        <span style="height: 40%"></span><span style="height: 78%"></span><span style="height: 58%"></span><span style="height: 100%"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>{{ '按来源 IP' if group == 'ip' else '按路径' }}访问量</h2>
+        <span>{{ data.start[:16] }} → {{ data.end[:16] }}</span>
+      </div>
+      {% if data.rows %}
+      <table>
+        <thead>
+          <tr>
+            <th>{{ '来源 IP' if group == 'ip' else '路径' }}</th>
+            <th>访问量</th>
+            <th style="width: 22%">占比</th>
+            <th>{{ '独立路径' if group == 'ip' else '独立 IP' }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in data.rows %}
+          <tr>
+            <td class="label" title="{{ row.label }}">{{ row.label }}</td>
+            <td class="numcell">{{ row.visits }}</td>
+            <td><div class="bar"><i style="width: {{ (row.visits / data.max_visits * 100) | round(1) }}%"></i></div></td>
+            <td class="numcell muted">{{ row.unique_paths if group == 'ip' else row.unique_ips }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">这个时间段没有访问记录。</div>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>每日访问量</h2>
+        <span>UTC+8</span>
+      </div>
+      {% if data.daily %}
+      <div class="daily">
+        {% set dmax = (data.daily | map(attribute='visits') | max) or 1 %}
+        {% for d in data.daily %}
+        <div class="day">
+          <span>{{ d.day }}</span>
+          <div class="dbar"><i style="width: {{ (d.visits / dmax * 100) | round(1) }}%"></i></div>
+          <span class="dnum">{{ d.visits }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">暂无每日数据。</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <div class="note">
+    <strong>口径：</strong>按请求 URL 的 path 统计（不含 query），来源 IP 优先取
+    <code>X-Real-IP</code>，其次取 <code>X-Forwarded-For</code> 第一跳；
+    <code>127.0.0.1</code> / <code>::1</code> 不计数。数据只在本机 PostgreSQL。
+  </div>
+
+  <div class="foot">
+    <span>Analytics v1.0 · {{ data.start[:10] }} ~ {{ data.end[:10] }}</span>
+    <span><a href="/api/stats?service={{ service }}&group={{ group }}&limit={{ limit }}">JSON API</a></span>
+  </div>
+</div>
+</body>
+</html>

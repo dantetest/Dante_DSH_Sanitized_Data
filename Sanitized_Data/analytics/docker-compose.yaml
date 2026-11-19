@@ -1,0 +1,53 @@
+name: sd-analytics
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: sd-analytics-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sd_analytics}
+      POSTGRES_USER: ${POSTGRES_USER:-analytics}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 .env 设置 POSTGRES_PASSWORD}
+      TZ: Asia/Shanghai
+    volumes:
+      # PostgreSQL 18 官方镜像的数据目录在 /var/lib/postgresql 下（PGDATA=/var/lib/postgresql/18/docker）
+      - analytics_pgdata:/var/lib/postgresql
+    ports:
+      # 只给本机管理员/备份使用，不对公网开放
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  analytics:
+    build: .
+    container_name: sd-analytics
+    restart: unless-stopped
+    init: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-analytics}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-sd_analytics}
+      SYSLOG_PORT: ${SYSLOG_PORT:-5514}
+      DISPLAY_TZ: Asia/Shanghai
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # 可选：面板/JSON API 的 HTTP Basic；不设置时只依赖 127.0.0.1 绑定
+      ANALYTICS_USER: ${ANALYTICS_USER:-}
+      ANALYTICS_PASSWORD: ${ANALYTICS_PASSWORD:-}
+    ports:
+      - "127.0.0.1:${ANALYTICS_PORT:-8791}:8791"
+      # Nginx 在本机时发到这个 UDP 端口；本服务只监听 UDP
+      - "127.0.0.1:${SYSLOG_PORT:-5514}:5514/udp"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8791/healthz', timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  analytics_pgdata:
