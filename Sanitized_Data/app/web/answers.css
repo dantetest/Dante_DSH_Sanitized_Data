@@ -1,0 +1,51 @@
+/* 数据隐站 · 问答独立页 */
+.qa-hero{padding:62px 0 30px;border-bottom:1px solid var(--rule)}
+.qa-kicker{font:400 10px/1.5 var(--mono);letter-spacing:.2em;color:var(--seal)}
+.qa-hero h1{margin:14px 0 16px;font-size:clamp(30px,4.6vw,48px);line-height:1.22;letter-spacing:.04em;max-width:960px}
+.qa-lead{max-width:850px;font-size:16px;line-height:1.95;color:var(--ink-2)}
+.qa-lead strong{color:var(--ink)}
+.qa-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.qa-badges span{font:400 9.5px/1 var(--mono);letter-spacing:.07em;color:var(--ink-3);border:1px solid var(--rule);padding:7px 9px;background:rgba(255,255,255,.35)}
+.qa-body{max-width:960px;margin:0 auto;padding:42px 28px 62px}
+.qa-answer h2{font-size:21px;margin:30px 0 10px;letter-spacing:.05em}
+.qa-answer h2:first-child{margin-top:0}
+.qa-answer p,.qa-answer li{font-size:14px;line-height:1.95;color:var(--ink-2)}
+.qa-answer p{margin:10px 0}
+.qa-answer ul,.qa-answer ol{padding-left:22px;margin:10px 0}
+.qa-answer li{margin:4px 0}
+.qa-answer strong{color:var(--ink)}
+.qa-callout{border-left:3px solid var(--seal);background:rgba(178,58,46,.055);padding:14px 17px;margin:18px 0;font-size:13px;line-height:1.9;color:var(--ink-2)}
+.qa-callout b{color:var(--seal)}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.qa-card{border:1px solid var(--rule);background:rgba(255,252,244,.55);padding:18px 17px}
+.qa-card .tag{font:400 9px/1.4 var(--mono);letter-spacing:.1em;color:var(--seal)}
+.qa-card h3{font-size:18px;letter-spacing:.06em;margin:8px 0 6px}
+.qa-card p{font-size:12px;line-height:1.8;color:var(--ink-2);margin:0}
+.qa-card em{font-style:normal;color:var(--ink-3);font-size:11px}
+.qa-table{width:100%;border-collapse:collapse;margin:18px 0;border:1px solid var(--rule);font-size:13px}
+.qa-table th,.qa-table td{text-align:left;vertical-align:top;padding:12px 13px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);line-height:1.8}
+.qa-table th{background:rgba(255,255,255,.32);font:400 9.5px/1.5 var(--mono);letter-spacing:.09em;color:var(--ink-3)}
+.qa-table td{color:var(--ink-2)}
+.qa-table tr:last-child td{border-bottom:0}
+.qa-table td:last-child,.qa-table th:last-child{border-right:0}
+.qa-steps{display:grid;gap:12px;margin:18px 0}
+.qa-step{display:grid;grid-template-columns:34px 1fr;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.qa-step:last-child{border-bottom:0}
+.qa-step .n{font:400 9px/1.8 var(--mono);letter-spacing:.1em;color:var(--seal)}
+.qa-step b{font-size:14px}
+.qa-step p{font-size:12.5px;margin:3px 0 0;color:var(--ink-2);line-height:1.8}
+.qa-related{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
+.qa-related a{border:1px solid var(--rule);padding:7px 10px;font:400 10.5px/1.4 var(--mono);color:var(--ink-3);background:rgba(255,255,255,.3)}
+.qa-related a:hover{background:#fff;color:var(--seal);border-color:var(--ink-3)}
+.qa-cta{margin-top:30px;background:var(--ink);color:var(--paper-hi);padding:24px 24px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.qa-cta b{font-size:18px;letter-spacing:.06em}
+.qa-cta span{display:block;font-size:11px;color:rgba(251,247,236,.55);margin-top:4px}
+.qa-cta .btn{border-color:rgba(255,255,255,.24);background:transparent;color:var(--paper-hi)}
+.qa-cta .btn.primary{background:var(--paper-hi);color:var(--ink);border-color:var(--paper-hi)}
+.qa-cta .btns{margin-top:0}
+.qa-hub{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.qa-hub a{border:1px solid var(--rule);padding:15px 16px;background:rgba(255,252,244,.5);transition:.16s}
+.qa-hub a:hover{background:#fff;border-color:var(--ink-2);transform:translateY(-1px)}
+.qa-hub b{display:block;font-size:14px}
+.qa-hub span{display:block;margin-top:5px;font-size:11px;color:var(--ink-3);line-height:1.6}
+@media(max-width:760px){.qa-body{padding:30px 20px 46px}.qa-grid,.qa-hub{grid-template-columns:1fr}.qa-hero{padding-top:42px}.qa-table{font-size:12px}.qa-table th,.qa-table td{padding:9px 8px}}
