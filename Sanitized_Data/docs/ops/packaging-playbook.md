@@ -110,46 +110,54 @@ $z.Dispose()
 
 **本机条件（2026-11-30 实测，很关键）**：
 
-- `gh` CLI **未安装**（不要假设有）
-- GitHub 凭据**在 Windows 凭据管理器里存在，但已失效**：
-  - `git credential fill`（host=github.com）能取到 username + 93 字符 token；
-  - 但 `GET /user` 用 `token`/`Bearer` 都返回 **401**；
-  - `git push --dry-run github …` 返回 **128 / "Invalid username or token. Password authentication is not supported for Git operations."**
-  - 注意：`git ls-remote github` 能成功只是因为**仓库是 public**，匿名读，不代表凭据有效。
-- **所以：当前无法触发 macOS CI，也无法下载 artifact（artifact 需鉴权）。**
-  需要先更新一个带 `repo` + `workflow` scope 的 GitHub PAT（或改用 SSH key），然后：
+- `gh` CLI **未安装**（不要假设有，也不用装：REST 够了）
+- **凭据有多个条目，`git credential fill` 可能返回失效的那个**：
+  - 失效样本：`github_pat_…`（93 字符）→ `GET /user` 返回 **401**；`git push --dry-run` 返回 **128 "Invalid username or token"**
+  - 可用样本：`gho_…`（40 字符，GCM 的 OAuth 凭据）→ `GET /user` **200**、仓库 `admin:true`、workflow 可见、`git push` 通过
+  - 触发刷新的办法：先跑一次 `git push --dry-run github HEAD:refs/heads/_probe`，再 `git credential fill`；必要时在 GCM 里重新登录 GitHub
+  - **别被 `git ls-remote github` 骗**：仓库是 public，匿名读也能成功
+- SSH 不可用：`~/.ssh/id_ed25519` 存在但**未注册到 GitHub**（`Permission denied (publickey)`）
+- 对照：`origin`（Gitea）推送可用，但 Gitea 没有 macOS runner，出不了 DMG
+- **一条命令判死活**：`python -X utf8 deploy/release_macos_ci.py --preflight`（应全 PASS）
 
-  ```powershell
-  # 预检（应该 exit 0 才算通）
-  git push --dry-run github HEAD:refs/heads/_probe
-  # 确认 API 可用（应返回 200）
-  #   GET https://api.github.com/user  Authorization: Bearer <新 token>
-  ```
+**API 细节（踩过）**：
 
-- 对照：`origin`（Gitea，`https://git.blctek.com:8443`）**推送可用**（dry-run 通过），但 Gitea 没有 macOS runner，出不了 DMG。
+- workflow 端点**只认文件名或数字 id**：`/repos/{r}/actions/workflows/build-macos.yml`；传 `.github/workflows/build-macos.yml` 会 **404**
+- `POST …/dispatches` 成功返回 **204 且 body 为空**，按 JSON 解析会崩
+- 分支 push **不会**触发（workflow 的 `push` 只监听 `main` 与 `v*` tag）→ 必须 `workflow_dispatch`
+- artifact 列表可匿名读，**下载必须带 token**（匿名 401）
 
-**做法**：
+**做法（2026-11-30 已实跑验证，run `46358516576`）**：
 
 ```powershell
-# 1) 把当前代码推到 GitHub（触发 CI）。注意：这是外发动作，需用户同意。
-#    历史做法是推到专用分支（如 v1.5.5b），不是 main，避免误触 main 的自动构建。
 cd D:\DSH_DESKTOP_WORKSPACE
-git remote -v                      # github = https://github.com/dantetest/Dante_DSH_Sanitized_Data.git
-git push github HEAD:refs/heads/v<ver>-v5     # 分支名自定，带版本便于识别
+# 0) 预检（token / workflow / push 权限 / 本地与远端 workflow 差异）
+python -X utf8 Sanitized_Data\deploy\release_macos_ci.py --preflight
 
-# 2) 盯运行（公开仓库无需 token 即可读）
-Invoke-RestMethod "https://api.github.com/repos/dantetest/Dante_DSH_Sanitized_Data/actions/runs?per_page=3" |
-  % workflow_runs | Select-Object id,run_number,head_branch,status,conclusion
+# 1) 提交要构建的内容（只加产品路径，见下方"提交范围"），推专用分支
+git switch -c v<ver>-v5
+git add -- Sanitized_Data/app/web Sanitized_Data/desktop/app.spec Sanitized_Data/docs/ops ^
+           Sanitized_Data/docs/release-guide.md Sanitized_Data/deploy/release_macos_ci.py .gitignore README.md
+git commit -m "feat(ui): ..."
+git push github HEAD:refs/heads/v<ver>-v5
 
-# 3) 看 job 与日志
-Invoke-RestMethod "https://api.github.com/repos/dantetest/Dante_DSH_Sanitized_Data/actions/runs/<run_id>/jobs" |
-  % jobs | Select-Object name,conclusion
+# 2) 触发（注意：分支 push 不会自动跑，workflow 只在 push main / tag / dispatch 时跑）
+python -X utf8 Sanitized_Data\deploy\release_macos_ci.py --branch v<ver>-v5 --dispatch
 
-# 4) 下载 artifact（需要 token；gh 未装时用 REST）
-#    GET /repos/<owner>/<repo>/actions/runs/<run_id>/artifacts  → 拿 archive_download_url
-#    GET <archive_download_url>（带 Authorization: Bearer <token>）→ 得到 zip
-#    zip 内即 Sanitized_Data-<ver>-arm64.dmg / -x64.dmg
+# 3) 观察（匿名即可；也可 --watch-run <run_id>）
+python -X utf8 Sanitized_Data\deploy\release_macos_ci.py --watch-run <run_id>
+
+# 4) 下载 + 落地 + 生成校验（需要 token）
+python -X utf8 Sanitized_Data\deploy\release_macos_ci.py --run <run_id> --download
+#    → out\desktop\macos-<ver>\*.dmg + SHA256SUMS-macos.txt
+#    → dist_installer\macos-<ver>\ 同步一份
 ```
+
+**提交范围（别整目录 `git add .`）**：仓库根有几百个临时/研究文件。只加
+`Sanitized_Data/app/web`、`desktop/app.spec`、`docs/ops`、`docs/release-guide.md`、`deploy/release_macos_ci.py`、`.gitignore`、`README.md`。
+`_backup_*` 已由 `.gitignore` 的通配规则 `Sanitized_Data/app/web/_backup_*/` 排除（提交后请 `git diff --cached --name-only | grep _backup_` 复核为 0）。
+
+**体积**：web 里两套字体约 **39.7 MB** 必须一起提交，否则 CI 产出的 app 缺 MiSans、前端回退系统字体。
 
 **落到本机的位置**（历史约定）：
 
@@ -246,7 +254,13 @@ ad-hoc 签名 → 用户首次需右键打开或上面那条 `xattr`。正式分
 5. **字体重复 ~19 MB**：`web/fonts/`（19.2 MB，工作台用）与 `web/assets/functional/fonts/`（19.2 MB，功能页用）基本是同一套 MiSans。
    包体积因此比 V5 前多约 38.5 MB。优化方向：让 `assets/functional/style.css` 的 `@font-face` 指回 `../fonts/`（属前端改动，需回归）。
 
-6. **未签名**：没有代码签名证书 → 用户机器上 SmartScreen「未知发布者」。正式分发前准备 EV/OV 证书。
+6. **绿色版不能放在含中文/非 ASCII 的路径下**：OpenCV 的 `cv::FileStorage` 打不开
+   `_internal\cv2\data\haarcascade_*.xml`，**人脸检测会静默失效**（界面无报错，只是少检人脸）。
+   实测：`桌面版测试_1.5.5\` 下启动 → 日志报 `Can't open file: ...haarcascade_frontalface_default.xml`；
+   改到 `desktop-test-1.5.5\`（ASCII）→ 报警消失。
+   → 给用户发测试包时用英文目录名；安装包默认装到 `%LOCALAPPDATA%\Programs\Sanitized_Data`（ASCII），不受影响。
+
+7. **未签名**：没有代码签名证书 → 用户机器上 SmartScreen「未知发布者」。正式分发前准备 EV/OV 证书。
 
 7. **发布文案纪律**：没有真正构建 + 实测之前，Release 说明里不要写「macOS 新版可用」。历史文档已明确这条。
 
@@ -301,4 +315,9 @@ git push github HEAD:refs/heads/v<ver>-v5
 | --- | --- | --- |
 | Windows 安装包 | 1.5.5（含 V5 前端） | 已重建并**端到端验证**：204.2 MB，`efff6ddd…`；装→跑→卸全通（1332 文件、`ok=true`、`v5wb`、卸载 0 残留）。旧包归档在 `dist_installer\_archive_v1.5.5_preV5_20261130\` |
 | Windows 绿色版 | 1.5.5（含 V5 前端） | 已重建并验证：253.4 MB，`96b2da50…`；解压实跑 ok=true / v5wb |
-| macOS arm64/x64 | 1.5.5 | **仍是 11-14 的旧前端**。重打被 **GitHub 凭据失效**卡住（见 §3.1）；拿到新 PAT 后：推分支 → 触发 workflow → 下 artifact → 落 `dist_installer/macos-1.5.5/` |
+| macOS arm64/x64 | 1.5.5（含 V5 前端） | **已由 GitHub Actions 重建并验证**：`run 46358516576`（#18，分支 `v1.5.5-v5`，2026-11-30，双 job 均 success，约 6 分钟）<br>arm64 271.7 MB `f4e03616…` / x64 253.9 MB `22ea9800…`；已落地 `out/desktop/macos-1.5.5/` 与 `dist_installer/macos-1.5.5/`（含 `SHA256SUMS-macos.txt`） |
+
+### 2026-11-30 这次 macOS 构建的两个发现
+
+1. **macOS 包没有跑 `strip_local_web.py`**（只有 `build_win.ps1` 跑）：所以 macOS 桌面版里仍保留「下载客户端」入口，而 Windows 包已剥离。属**既有差异**，非本次引入。若要一致：在 `build_mac.sh`/workflow 的 PyInstaller 之后加一步 `python desktop/strip_local_web.py --web-dir dist/Sanitized_Data.app/Contents/Resources/web`，再重触发构建。
+2. **包内文件比工作区小几字节是正常的**：git 会做 LF 归一化（如 `index.html` 工作区 12612 B → 提交/CI 里 12382 B，差值正好等于行数 230）。别把它当损坏；校验内容请看 `v5wb`、`assets/v5.css`、`hybrid.js` 等特征而不是字节数。

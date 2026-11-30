@@ -19,10 +19,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -55,15 +57,35 @@ def git(*args: str, check: bool = False) -> subprocess.CompletedProcess:
     return p
 
 
-def token() -> str | None:
-    tok = (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
-    if tok:
-        return tok
-    p = subprocess.run(["git", "credential", "fill"],
-                       input="protocol=https\nhost=github.com\n\n",
-                       text=True, capture_output=True, cwd=str(ROOT.parent))
-    vals = dict(l.split("=", 1) for l in p.stdout.splitlines() if "=" in l)
-    return (vals.get("password") or "").strip() or None
+def _token_candidates() -> list[str]:
+    """GCM 里可能有多个 github 条目，fill 的返回值不稳定（可能拿到已失效的 PAT）。"""
+    out: list[str] = []
+    env = (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+    if env:
+        out.append(env)
+    for _ in range(4):
+        p = subprocess.run(["git", "credential", "fill"],
+                           input="protocol=https\nhost=github.com\n\n",
+                           text=True, capture_output=True, cwd=str(ROOT.parent))
+        vals = dict(l.split("=", 1) for l in p.stdout.splitlines() if "=" in l)
+        v = (vals.get("password") or "").strip()
+        if v and v not in out:
+            out.append(v)
+    return out
+
+
+def token(validate: bool = True) -> str | None:
+    for t in _token_candidates():
+        if not validate:
+            return t
+        try:
+            call(f"{API}/user", t)          # 200 才算可用
+            return t
+        except urllib.error.HTTPError:
+            continue
+        except Exception:
+            continue
+    return None
 
 
 def call(url: str, tok: str | None = None, method: str = "GET", body: dict | None = None,
@@ -77,7 +99,11 @@ def call(url: str, tok: str | None = None, method: str = "GET", body: dict | Non
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         payload = r.read()
-        return r.status, (payload if raw else json.loads(payload.decode()))
+        if raw:
+            return r.status, payload
+        if not payload:          # 204 No Content（如 workflow_dispatch）
+            return r.status, {}
+        return r.status, json.loads(payload.decode())
 
 
 def step(name: str, ok: bool | None, detail: str = "") -> bool:
@@ -198,8 +224,31 @@ def watch(branch: str | None = None, run_id: int | None = None, timeout_min: int
     return 3
 
 
+def _download_zip(url: str, tok: str, dest: Path) -> None:
+    """流式下载 artifact；跨域重定向时去掉 Authorization（GitHub 会 302 到对象存储）。"""
+    import urllib.parse
+
+    class _StripAuth(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            new = super().redirect_request(req, fp, code, msg, headers, newurl)
+            if new is not None and urllib.parse.urlsplit(newurl).hostname != "api.github.com":
+                new.remove_header("Authorization")
+            return new
+
+    opener = urllib.request.build_opener(_StripAuth)
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}",
+                                               "Accept": "application/vnd.github+json",
+                                               "User-Agent": "dsh-release"})
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with opener.open(req, timeout=1800) as r, open(dest, "wb") as fh:
+        shutil.copyfileobj(r, fh, length=1 << 20)
+
+
 def download(run_id: int | None = None, branch: str | None = None) -> int:
     tok = token()
+    if not tok:
+        print("[FAIL] 没有可用的 GitHub token（GCM 里的条目都无效）")
+        return 4
     ver = read_version()
     run = latest_run(branch, run_id)
     if not run:
@@ -218,6 +267,7 @@ def download(run_id: int | None = None, branch: str | None = None) -> int:
 
     out_dir = ROOT / "out" / "desktop" / f"macos-{ver}"
     dist_dir = ROOT / "dist_installer" / f"macos-{ver}"
+    tmp_dir = ROOT / "build" / "_artifacts"
     out_dir.mkdir(parents=True, exist_ok=True)
     dist_dir.mkdir(parents=True, exist_ok=True)
     got: list[Path] = []
@@ -225,23 +275,29 @@ def download(run_id: int | None = None, branch: str | None = None) -> int:
         if a.get("expired"):
             print(f"[FAIL] {a['name']} 已过期")
             continue
+        zpath = tmp_dir / f"{a['name']}.zip"
+        reuse = zpath.is_file() and abs(zpath.stat().st_size - int(a.get("size_in_bytes") or 0)) <= 1024
         try:
-            _, blob = call(a["archive_download_url"], tok, raw=True, timeout=1800)
+            if reuse:
+                print(f"[INFO] 复用已下载的 {zpath.name} ({zpath.stat().st_size/1024/1024:.1f} MB)", flush=True)
+            else:
+                print(f"[INFO] 下载 {a['name']} …", flush=True)
+                _download_zip(a["archive_download_url"], tok, zpath)
         except urllib.error.HTTPError as e:
             print(f"[FAIL] 下载 {a['name']} HTTP {e.code}")
             return 4
-        with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        with zipfile.ZipFile(zpath) as z:
             for name in z.namelist():
                 if name.lower().endswith(".dmg"):
                     target = out_dir / Path(name).name
-                    target.write_bytes(z.read(name))
+                    with z.open(name) as src, open(target, "wb") as dst:
+                        shutil.copyfileobj(src, dst, length=1 << 20)
                     got.append(target)
                     print(f"[PASS] {target.name}  {target.stat().st_size/1024/1024:.1f} MB")
     if not got:
         print("[FAIL] artifact 里没有 .dmg")
         return 4
 
-    import hashlib, shutil
     lines = []
     for p in sorted(got):
         h = hashlib.sha256(p.read_bytes()).hexdigest()
