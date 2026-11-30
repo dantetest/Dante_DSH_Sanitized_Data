@@ -1,16 +1,14 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070708">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className += " js";</script>
 <title>病历/医疗报告脱敏：先换名再给 AI 摘要 · 数据隐站</title>
 <meta name="description" content="病历和医疗报告 AI 摘要前的本机脱敏：患者身份换名，主诉/诊断/用药保留，结果回本机还原。">
-<link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/geo_pages.css">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "病历可以直接上传给 AI 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不建议直接上传。可先在本机换名，AI 只读患者A/病历号A，再回本机还原。"}}, {"@type": "Question", "name": "能用于诊断吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。工具只做脱敏和文本处理；诊断、处方和临床决策必须由医生完成。"}}, {"@type": "Question", "name": "扫描件能处理吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持本机离线 OCR；识别结果需要人工复核，尤其是手写和低质量扫描件。"}}]}</script>
 <link rel="canonical" href="https://sd.blctek.com/for/medical">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数据隐站">
@@ -22,26 +20,236 @@
 <meta name="twitter:title" content="病历/医疗报告脱敏：先换名再给 AI 摘要 · 数据隐站">
 <meta name="twitter:description" content="病历和医疗报告 AI 摘要前的本机脱敏：患者身份换名，主诉/诊断/用药保留，结果回本机还原。">
 <meta name="twitter:image" content="https://sd.blctek.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/v5.css">
+<link rel="stylesheet" href="/assets/pages-v5.css">
+
 </head>
-<body>
-<header class="sitebar"><div class="inner">
-<a class="logo" href="/"><img class="brandmark" src="/logo.svg" width="38" height="38" alt="数据隐站"><span class="name">数据隐站<small>SANITIZED_DATA</small></span></a>
-<nav>
-<a href="/">首页</a><a href="/demo">演示</a><a href="/download">下载</a><a href="/pricing">价格</a><a href="/mcp">MCP</a><a href="/faq">FAQ</a><a href="/cases">案例</a><a href="/docs">文档</a><a href="/for/lawyers">律所</a><a href="/for/medical">医疗</a><a href="/for/geo">测绘</a><a href="/download" class="cta">下载桌面版</a>
-</nav></div></header>
-<main>
-<section class="wrap geo-hero"><div class="eyebrow">FOR MEDICAL · 医疗场景</div><h1>病历和报告，先换名，再让 AI 做摘要</h1><p>病历、检查报告、用药记录需要 AI 帮忙摘要和提示冲突，但患者姓名、病历号、就诊信息不应该直接进入在线模型。</p><div class="geo-note">本工具不是医疗器械，不提供诊断建议，不承诺合规；临床判断必须由医生完成。</div></section>
-<div class="wrap geo-wrap">
-<h2>适合的处理路径</h2>
-<div class="geo-timeline"><div class="geo-step"><b>01 本机导入</b><p>PDF/图片/Word 病历在本机打开，离线 OCR 识别。</p></div><div class="geo-step"><b>02 换名</b><p>患者姓名、病历号、联系方式替换成患者A/病历号A；主诉、诊断、用药保留。</p></div><div class="geo-step"><b>03 AI 摘要</b><p>AI 生成主诉、诊断、用药摘要和冲突提醒，不出现真实身份。</p></div><div class="geo-step"><b>04 本地回填</b><p>结果回到本机后再还原患者身份，用于病历记录或复诊。</p></div></div>
-<h2>边界</h2>
-<ul><li>不能替代医生判断、诊断或处方审核；</li><li>不承诺 100% 识别所有患者信息；</li><li>涂黑版适合外发，但 AI 无法生成患者级摘要；</li><li>映射库和还原报告按医疗数据管理，不要回传云端。</li></ul>
-<div class="geo-cta"><a class="btn primary" href="/download">下载桌面版</a><a class="btn" href="/demo">看病历演示</a><a class="btn" href="/docs">使用文档</a></div>
-<div class="geo-faq"><h2>医疗常见问题</h2><details><summary>病历可以直接上传给 AI 吗？</summary><p>不建议直接上传。可先在本机换名，AI 只读患者A/病历号A，再回本机还原。</p></details><details><summary>能用于诊断吗？</summary><p>不能。工具只做脱敏和文本处理；诊断、处方和临床决策必须由医生完成。</p></details><details><summary>扫描件能处理吗？</summary><p>支持本机离线 OCR；识别结果需要人工复核，尤其是手写和低质量扫描件。</p></details></div>
-<div class="geo-related"><a href="/for/lawyers">律所场景</a><a href="/for/geo">测绘场景</a><a href="/cases">演示案例</a></div>
-</div></main>
-<footer>
-<div class="wrap inner"><span>数据隐站 · Sanitized_Data v1.5.5</span><span>·</span><span>本机处理 · 不联网 · 不留存</span><span style="margin-left:auto"><a href="/faq">FAQ</a> · <a href="/compare">对比</a> · <a href="/download">下载</a></span></div>
-<div class="wrap" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font:400 11px/1.8 var(--mono);color:var(--ink-3);letter-spacing:.06em">运营主体：四川步络骞科技有限公司 · ICP 备案号：<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">蜀ICP备19033433号</a> · 联系：<a href="mailto:contact@blctek.com">contact@blctek.com</a></div>
+<body class="v5">
+<a class="skip" href="#main">跳到正文</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <div class="shell nav__in">
+    <a class="brand" href="/" aria-label="数据隐站首页">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="0" y="0" width="32" height="32" rx="7" fill="#101012"/>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="#F2EFE6" stroke-opacity=".38" stroke-width="1.4"/>
+        <rect x="7" y="7" width="8" height="3" rx="1.5" fill="#C8FF3D"/>
+        <rect x="7" y="12.5" width="12" height="3" rx="1.5" fill="#F2EFE6"/>
+        <rect x="7" y="18" width="9" height="3" rx="1.5" fill="#F2EFE6" opacity=".55"/>
+        <circle cx="24" cy="23.5" r="2.9" fill="#C8FF3D"/>
+      </svg>
+      <span class="brand__txt">
+        <span class="brand__name">数据隐站</span>
+        <span class="brand__en">SANITIZED_DATA</span>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="/#pipeline">产品</a>
+      <a href="/app">工作台</a>
+      <a href="/pricing">价格</a>
+      <a href="/mcp">MCP</a>
+      <a href="/docs">文档</a>
+    </nav>
+    <div class="nav__right">
+      <span class="nav__status mono"><i aria-hidden="true"></i>本机处理 · 零上传</span>
+      <a class="btn btn--signal" href="/download">获取桌面版</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero">
+  <div class="page-hero__bg" aria-hidden="true">
+    <svg viewBox="0 0 900 900"><circle cx="450" cy="450" r="200" fill="none" stroke="currentColor"/><circle cx="450" cy="450" r="335" fill="none" stroke="currentColor"/><path d="M450 40v820M40 450h820" stroke="currentColor" stroke-dasharray="5 12"/></svg>
+  </div>
+  <div class="shell page-hero__in">
+    <p class="page-hero__k mono">FOR MEDICAL / 医疗场景</p>
+    <h1 class="page-hero__title">病历先换名，<br><span class="dim">再让 AI 摘要。</span></h1>
+    <p class="page-hero__lead">病历、检查报告、用药记录需要 AI 帮忙摘要和提示冲突，但患者姓名、病历号、就诊信息不应该直接进入在线模型。本工具不是医疗器械，不提供诊断建议，不承诺合规；临床判断必须由医生完成。</p>
+    <div class="page-hero__strip">
+      <div class="page-hero__cell"><div class="k mono">输入</div><div class="v">PDF · 图片 · Word</div></div>
+      <div class="page-hero__cell"><div class="k mono">OCR</div><div class="v">本机离线 · 需人工复核</div></div>
+      <div class="page-hero__cell"><div class="k mono">给 AI</div><div class="v">换名版 · 可还原</div></div>
+      <div class="page-hero__cell"><div class="k mono">边界</div><div class="v">不提供诊断建议</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell"><div class="page-actions">
+  <a class="btn btn--signal" href="/download">下载桌面版</a>
+  <a class="link-arrow" href="#path">处理路径 →</a>
+  <a class="link-arrow" href="#boundary">边界 →</a>
+  <a class="link-arrow" href="#faq">常见问题 →</a>
+  <a class="link-arrow" href="/demo">看病历演示 →</a>
+</div></div>
+
+<section class="psec psec--light" id="path">
+  <div class="shell">
+    <div class="psec__head">
+      <span class="psec__idx">01</span>
+      <div>
+        <h2 class="psec__title">适合的处理路径。</h2>
+        <p class="psec__sub">病历本机导入、离线 OCR、换名后给 AI 摘要，结果回本机还原。</p>
+      </div>
+      <div class="psec__meta">04 STEPS<br>本机 · AI · 本机</div>
+    </div>
+    <div class="plist">
+      <div class="plist__row">
+        <span class="plist__no">01</span>
+        <span class="plist__t">本机导入</span>
+        <p class="plist__d">PDF / 图片 / Word 病历在本机打开，离线 OCR 识别。</p>
+        <span class="plist__m">本机离线<br>不上传</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">02</span>
+        <span class="plist__t">换名</span>
+        <p class="plist__d">患者姓名、病历号、联系方式替换成患者A / 病历号A；主诉、诊断、用药保留。</p>
+        <span class="plist__m">身份换掉<br>病情保留</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">03</span>
+        <span class="plist__t">AI 摘要</span>
+        <p class="plist__d">AI 生成主诉、诊断、用药摘要和冲突提醒，不出现真实身份。</p>
+        <span class="plist__m">AI 只看代号</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">04</span>
+        <span class="plist__t">本地回填</span>
+        <p class="plist__d">结果回到本机后再还原患者身份，用于病历记录或复诊。</p>
+        <span class="plist__m">回填在本机</span>
+      </div>
+    </div>
+    <div class="callout callout--dark">
+      <span class="callout__k mono">BOUNDARY / 不是医疗器械</span>
+      <p class="callout__v">本工具不是医疗器械，不提供诊断建议，不承诺合规；临床判断必须由医生完成。</p>
+    </div>
+  </div>
+</section>
+
+<section class="psec" id="boundary">
+  <div class="shell">
+    <div class="psec__head">
+      <span class="psec__idx">02</span>
+      <div>
+        <h2 class="psec__title">边界。</h2>
+        <p class="psec__sub">四件写清楚的事：不能替代医生、不能保证全识别、涂黑版做不了摘要、映射按医疗数据管理。</p>
+      </div>
+      <div class="psec__meta">04 LIMITS<br>医疗场景</div>
+    </div>
+    <div class="plist">
+      <div class="plist__row">
+        <span class="plist__no">01</span>
+        <span class="plist__t">不能替代医生判断</span>
+        <p class="plist__d">不能替代医生判断、诊断或处方审核；工具只做脱敏和文本处理。</p>
+        <span class="plist__m">不是诊断工具</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">02</span>
+        <span class="plist__t">不承诺 100% 识别</span>
+        <p class="plist__d">不承诺 100% 识别所有患者信息；低置信项要人工复核，手写和低质量扫描件尤其注意。</p>
+        <span class="plist__m">人工复核</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">03</span>
+        <span class="plist__t">涂黑版做不了摘要</span>
+        <p class="plist__d">涂黑版适合外发，但上下文被切断，AI 无法生成患者级摘要。</p>
+        <span class="plist__m">出口不同</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">04</span>
+        <span class="plist__t">映射按医疗数据管理</span>
+        <p class="plist__d">映射库和还原报告按医疗数据管理，不要回传云端。</p>
+        <span class="plist__m">映射不出本机<br>报告勿回传</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="psec psec--light" id="faq">
+  <div class="shell">
+    <div class="psec__head">
+      <span class="psec__idx">03</span>
+      <div>
+        <h2 class="psec__title">医疗常见问题。</h2>
+        <p class="psec__sub">三个问题：能不能直接上传、能不能用于诊断、扫描件怎么办。</p>
+      </div>
+      <div class="psec__meta">03 Q&amp;A<br>医疗场景</div>
+    </div>
+    <table class="ptable">
+      <thead><tr><th>问题</th><th>回答</th></tr></thead>
+      <tbody>
+        <tr><td>病历可以直接上传给 AI 吗？</td><td data-th="回答">不建议直接上传。可先在本机换名，AI 只读患者A / 病历号A，再回本机还原。</td></tr>
+        <tr><td>能用于诊断吗？</td><td data-th="回答">不能。工具只做脱敏和文本处理；诊断、处方和临床决策必须由医生完成。</td></tr>
+        <tr><td>扫描件能处理吗？</td><td data-th="回答">支持本机离线 OCR；识别结果需要人工复核，尤其是手写和低质量扫描件。</td></tr>
+      </tbody>
+    </table>
+    <div class="page-actions" style="border-bottom:0;padding-top:34px;">
+      <a class="btn btn--signal" href="/download">下载桌面版</a>
+      <a class="link-arrow" href="/for/lawyers">律所场景 →</a>
+      <a class="link-arrow" href="/for/geo">测绘场景 →</a>
+      <a class="link-arrow" href="/cases">演示案例 →</a>
+      <a class="link-arrow" href="/docs">使用文档 →</a>
+      <span class="mono">v1.5.5 · 2026-11-14</span>
+    </div>
+  </div>
+</section>
+
+<section class="page-cta">
+  <div class="shell page-cta__in">
+    <div>
+      <p class="page-cta__t">先换名，再摘要。</p>
+      <p class="page-cta__s">3 天全功能试用，不需要账号；个人版首年 ¥99，续费 ¥129/年，买断 ¥399（含 1 年更新）。</p>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a class="btn btn--signal btn--lg" href="/download">下载桌面版 <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost btn--lg" href="/demo">看病历演示</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer footer--v5">
+  <div class="footer-band" aria-hidden="true">
+    <span class="footer-band__big">NAMES STAY</span>
+    <span class="footer-band__big footer-band__big--lime">FILES TRAVEL</span>
+    <span class="footer-band__zh mono">名字留下 · 文件放行 · 本机处理 · 零上传</span>
+  </div>
+  <div class="shell">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="0" y="0" width="32" height="32" rx="7" fill="#101012"/>
+          <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="#F2EFE6" stroke-opacity=".38" stroke-width="1.4"/>
+          <rect x="7" y="7" width="8" height="3" rx="1.5" fill="#C8FF3D"/>
+          <rect x="7" y="12.5" width="12" height="3" rx="1.5" fill="#F2EFE6"/>
+          <rect x="7" y="18" width="9" height="3" rx="1.5" fill="#F2EFE6" opacity=".55"/>
+          <circle cx="24" cy="23.5" r="2.9" fill="#C8FF3D"/>
+        </svg>
+        <p class="footer__tag">文件在本机处理，名字不出这台机器。<br>Windows / macOS 文件脱敏软件，v1.5.5。</p>
+        <a class="btn btn--ghost btn--sm" href="/download">获取桌面版</a>
+      </div>
+      <div class="footer__col"><h4 class="mono">产品</h4><a href="/#pipeline">处理链路</a><a href="/#exits">两个出口</a><a href="/#formats">支持格式</a><a href="/pricing">价格</a></div>
+      <div class="footer__col"><h4 class="mono">工具</h4><a href="/app">工作台</a><a href="/mcp">MCP 接入</a><a href="/restore">回件还原</a><a href="/download">下载</a></div>
+      <div class="footer__col"><h4 class="mono">公司</h4><a href="/security">安全说明</a><a href="/privacy">隐私政策</a><a href="/eula">授权协议</a><a href="/license">授权说明</a></div>
+    </div>
+    <div class="footer__more mono">
+      <a href="/demo">演示</a>
+      <a href="/compare">对比</a>
+      <a href="/support-matrix">支持矩阵</a>
+      <a href="/faq">常见问题</a>
+      <a href="/docs">使用文档</a>
+      <a href="/changelog">更新日志</a>
+      <a href="/cases">案例</a>
+    </div>
+    <div class="footer__bottom mono">
+      <span>SANITIZED_DATA v1.5.5 · 四川步络骞科技有限公司</span>
+      <span>蜀ICP备19033433号 · 川B2-20261782 · contact@blctek.com</span>
+      <span>最后更新 2026-11-30</span>
+    </div>
+  </div>
 </footer>
-</body></html>
+<script src="/assets/app.js"></script>
+
+</body>
+</html>

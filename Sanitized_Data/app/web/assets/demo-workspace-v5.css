@@ -1,0 +1,55 @@
+/* /demo/workspace V5 深色改造：保留只读演示 DOM/JS，纸面文档保持浅色。 */
+body.demo-v5 {
+  --paper: #070708; --paper-hi: #101012; --paper-lo: #151517;
+  --ink: #F2EFE6; --ink-2: #B9B4AA; --ink-3: #8A857A;
+  --rule: #2A2A2C; --seal: #C8FF3D; --seal-hi: #D7FF6A;
+  background: #070708 !important; color: #F2EFE6 !important;
+}
+body.demo-v5 .demo-strip, body.demo-v5 .strip-inner { background: #070708 !important; border-color: #2A2A2C !important; }
+body.demo-v5 .strip-badge { background: #C8FF3D !important; color: #070708 !important; }
+body.demo-v5 .strip-note { color: #8A857A !important; }
+body.demo-v5 .sbtn { background: #101012 !important; border-color: #2A2A2C !important; color: #B9B4AA !important; }
+body.demo-v5 .sbtn.on, body.demo-v5 .sbtn.replay:hover, body.demo-v5 .sbtn.dl { background: #C8FF3D !important; border-color: #C8FF3D !important; color: #070708 !important; }
+
+body.demo-v5 .topbar { background: #070708 !important; border-color: #2A2A2C !important; color: #F2EFE6 !important; }
+body.demo-v5 .topbar .brand b { color: #F2EFE6 !important; }
+body.demo-v5 .topbar .brand small, body.demo-v5 .topbar .docno { color: #8A857A !important; border-color: #2A2A2C !important; }
+body.demo-v5 .netbadge { color: #B9B4AA !important; }
+body.demo-v5 .app, body.demo-v5 .demo-shell, body.demo-v5 .workbench { background: #070708 !important; color: #F2EFE6 !important; }
+body.demo-v5 .steps { background: #0B0B0C !important; border-color: #2A2A2C !important; }
+body.demo-v5 .step { color: #8A857A !important; }
+body.demo-v5 .step.active { color: #C8FF3D !important; }
+body.demo-v5 .step .n { border-color: #3A3A3C !important; }
+body.demo-v5 .step.done .n, body.demo-v5 .step.active .n { background: #C8FF3D !important; color: #070708 !important; border-color: #C8FF3D !important; }
+
+body.demo-v5 .console-head { background: #101012 !important; border-color: #2A2A2C !important; color: #F2EFE6 !important; }
+body.demo-v5 .console-head .counts, body.demo-v5 .console-head .doc-filemeta,
+body.demo-v5 .console-head .pager, body.demo-v5 .console-head .strict { color: #B9B4AA !important; }
+body.demo-v5 .console-head .counts b { color: #F2EFE6 !important; }
+body.demo-v5 .console-head .counts .pend b { color: #C8FF3D !important; }
+
+body.demo-v5 .pane, body.demo-v5 .pane-head, body.demo-v5 .rail,
+body.demo-v5 .rail-head, body.demo-v5 .console-foot { background: #0B0B0C !important; border-color: #2A2A2C !important; color: #F2EFE6 !important; }
+body.demo-v5 .pane-head .tag { color: #8A857A !important; }
+body.demo-v5 .pane-head .pane-hint, body.demo-v5 .rail-note, body.demo-v5 .rail-list { color: #B9B4AA !important; }
+body.demo-v5 .rail-head b { color: #F2EFE6 !important; }
+body.demo-v5 .rail-toggle { background: #101012 !important; border-color: #2A2A2C !important; color: #B9B4AA !important; }
+body.demo-v5 .console-foot .btn, body.demo-v5 .console-foot .btn:disabled { background: #101012 !important; border-color: #2A2A2C !important; color: #8A857A !important; }
+body.demo-v5 .console-foot .btn[disabled] { opacity: .55; }
+
+/* 文档纸面保持浅色，只读对照需要真实纸感 */
+body.demo-v5 .stage, body.demo-v5 .paper, body.demo-v5 .paper-body { background: #FBF7EC !important; color: #1A1714 !important; }
+body.demo-v5 .paper-body b { color: #1A1714 !important; }
+body.demo-v5 .stamp, body.demo-v5 .demo-mark { border-color: #B23A2E !important; color: #B23A2E !important; }
+body.demo-v5 ::selection { background: #C8FF3D; color: #070708; }
+
+/* ── 本地补丁 2026-11-30：/demo/workspace 底部状态条 ─────────────────────
+   原因：footer.statusbar 用的是 base style.css 的纸色背景
+         rgba(246,240,226,.6)，24px 米色条 + 弱文字在深色页脚上几乎不可读。
+         demo-workspace-v5.css 已深色化 .console-foot，但没覆盖 .statusbar。
+   原则：仅作用于 body.demo-v5（只此一页）。删除本段即回到候选包原样。 */
+body.demo-v5 footer.statusbar {
+  background: #070708 !important;
+  border-color: #2A2A2C !important;
+  color: #8A857A !important;
+}

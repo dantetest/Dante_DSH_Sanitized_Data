@@ -64,8 +64,13 @@ powershell -ExecutionPolicy Bypass -File desktop\build_win.ps1
 
 构建脚本会自检 `/api/health`、OCR、解析器、扫描器；失败会退出非 0。
 
-**重要**：本机在 DSH 工作区内直接跑安装包可能被历史 ACL 拦截；安装/卸载 smoke 请把安装包复制到
-`%TEMP%` 等普通目录再执行（不是安装包缺陷）。
+**重要**：本机在 DSH 工作区内直接跑安装包会被历史 ACL 拦截（表现为 `exit code 1`、目标目录 0 文件、无日志）；
+安装/卸载 smoke 请把安装包**复制到 `%TEMP%` 等普通目录再执行**（不是安装包缺陷）。
+2026-11-30 实测：复制到 `%TEMP%` 后 `exit 0`、落地 1332 文件、日志 `Installation process succeeded`，
+已安装程序 `ok=true/ocr=true/keyring_ok=true`、`/app` 含 `v5wb`，静默卸载 `exit 0` 且目录清空。
+
+> 完整可执行流程（含 macOS 走 GitHub Actions、产物落位、发布登记、全部坑）见
+> **`docs/ops/packaging-playbook.md`** —— 换会话先读它。
 
 ## 3. 源码包（如需随 Release 上传）
 
@@ -163,9 +168,16 @@ git push origin refs/tags/vX.Y.Z
 
 ## 11. macOS
 
-- 不能在 Windows 上交叉构建；
-- 需要 macOS 构建机或 GitHub Actions + `GH_TOKEN`；
+- 不能在 Windows 上交叉构建（PyInstaller 出不了 `.app`；DMG 还要 `codesign` + `hdiutil`）；
+- 两条路，二选一：
+  1. **GitHub Actions**（无需自有 Mac）：仓库 `dantetest/Dante_DSH_Sanitized_Data`（public），
+     工作流 `.github/workflows/build-macos.yml`，job `macOS (arm64)` @ `macos-15`、`macOS (x64)` @ `macos-15-intel`；
+     触发 `workflow_dispatch` / push `main` / 打 `v*` 标签；产物为 artifact（需 token 下载），落到 `out/desktop/macos-<ver>/`。
+     注意：`gh` CLI 本机未装，凭据在 Windows 凭据管理器（`git credential fill` host=github.com）。
+  2. **真 Mac**：`bash desktop/build_mac.sh`（脚本拒绝非 Darwin），按 `uname -m` 只出一种架构。
+- 验收：挂载 DMG → `/Applications` → `xattr -dr com.apple.quarantine` → `curl /api/health`（version/ocr/scanners）→ 确认 `/app` 是 V5。
 - 没有构建/实测前，Release 说明不要声称 macOS 新版可用。
+- 细节、命令、坑：**`docs/ops/packaging-playbook.md` §3**。
 
 ## 12. 最小版速查（只发 Windows 安装包）
 

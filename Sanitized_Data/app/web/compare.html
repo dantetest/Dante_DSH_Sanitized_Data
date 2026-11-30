@@ -2,58 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070708">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className += " js";</script>
 <title>数据隐站对比：本机脱敏 vs 云端处理 · 换名版 vs 涂黑版</title>
 <meta name="description" content="数据隐站与把原件直接交给云端 AI 的处理方式对比；换名可还原版与涂黑不可还原版的适用场景与边界。v1.5.5 · 2026-11-14。">
-<link rel="stylesheet" href="/site.css">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<style>
-.faq-hero{padding:54px 0 26px;border-bottom:1px solid var(--rule)}
-.faq-hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.18;margin:10px 0 14px}
-.faq-hero p{max-width:760px;color:var(--ink-2);font-size:16px;line-height:1.8}
-.price-note{margin:18px 0 0;padding:12px 16px;border-left:3px solid #b23a2e;background:#f6f1e8;color:var(--ink-2);font-size:14px;line-height:1.8}
-.faq-list{max-width:900px;margin:34px auto 64px}
-.faq-item{padding:22px 0;border-bottom:1px solid var(--rule)}
-.faq-item h2{font-size:19px;margin:0 0 10px;line-height:1.5}
-.faq-item p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.9}
-.faq-meta{font:400 11px/1.8 var(--mono);color:var(--ink-3);letter-spacing:.06em;margin-bottom:6px}
-.compare-wrap{max-width:1080px;margin:34px auto 64px}
-.compare-wrap h2{font-size:24px;margin:34px 0 12px}
-.table-scroll{overflow-x:auto;border:1px solid var(--rule)}
-table.compare{width:100%;border-collapse:collapse;min-width:760px;font-size:14px;line-height:1.75}
-table.compare th,table.compare td{padding:12px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
-table.compare th{background:#f2ece1;font-weight:700;white-space:nowrap}
-table.compare td:first-child{font-weight:600;white-space:nowrap}
-table.compare tr:last-child td{border-bottom:0}
-.compare-note{color:var(--ink-3);font-size:12px;line-height:1.8;margin-top:12px}
-@media(max-width:700px){.faq-hero{padding-top:34px}.faq-item h2{font-size:17px}.faq-item p{font-size:14px}}
-
-
-
-@media(max-width:760px){
-  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
-  body{position:relative;display:block}
-  main{display:block;width:100%!important;max-width:100%!important;overflow:hidden}
-  .wrap{display:block;width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:16px!important;padding-right:16px!important}
-  section.wrap{width:auto!important;max-width:100%!important}
-  .faq-hero{padding:34px 16px 20px!important}
-  .faq-hero p,.faq-item p,.price-note,.faq-list{width:auto!important;max-width:100%!important}
-  .faq-hero h1{font-size:30px!important;overflow-wrap:anywhere}
-  .faq-hero p{font-size:15px!important;line-height:1.9}
-  .price-note{font-size:13px!important;padding:10px 12px!important}
-  .faq-list{margin:24px auto 48px!important}
-  .faq-item h2{font-size:17px!important}
-  .faq-item p{font-size:14px!important;line-height:1.9}
-  .sitebar{width:100%!important;max-width:100%!important;overflow:hidden}
-  .sitebar .inner{display:block!important;width:100%!important;max-width:100%!important;padding:10px 16px!important}
-  .sitebar nav{display:flex!important;width:100%!important;max-width:100%!important;overflow-x:visible!important;flex-wrap:wrap!important;justify-content:flex-start!important;margin:8px 0 0!important;gap:2px 4px!important}
-  .sitebar nav a{white-space:normal!important;padding:6px 8px!important;font-size:12.5px!important}
-  footer .inner{gap:8px}
-}
-</style>
 <link rel="canonical" href="https://sd.blctek.com/compare">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数据隐站">
@@ -65,43 +20,267 @@ table.compare tr:last-child td{border-bottom:0}
 <meta name="twitter:title" content="数据隐站对比：本机脱敏 vs 云端处理 · 换名版 vs 涂黑版">
 <meta name="twitter:description" content="数据隐站与把原件直接交给云端 AI 的处理方式对比；换名可还原版与涂黑不可还原版的适用场景与边界。v1.5.5 · 2026-11-14。">
 <meta name="twitter:image" content="https://sd.blctek.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/v5.css">
+<link rel="stylesheet" href="/assets/pages-v5.css">
+
 </head>
-<body>
-<header class="sitebar"><div class="inner">
-<a class="logo" href="/"><img class="brandmark" src="/logo.svg" width="38" height="38" alt="数据隐站"><span class="name">数据隐站<small>SANITIZED_DATA</small></span></a>
-<nav>
-      <a href="/">首页</a>
-      <a href="/demo">演示</a>
-      <a href="/download">下载</a>
+<body class="v5">
+<a class="skip" href="#main">跳到正文</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <div class="shell nav__in">
+    <a class="brand" href="/" aria-label="数据隐站首页">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="0" y="0" width="32" height="32" rx="7" fill="#101012"/>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="#F2EFE6" stroke-opacity=".38" stroke-width="1.4"/>
+        <rect x="7" y="7" width="8" height="3" rx="1.5" fill="#C8FF3D"/>
+        <rect x="7" y="12.5" width="12" height="3" rx="1.5" fill="#F2EFE6"/>
+        <rect x="7" y="18" width="9" height="3" rx="1.5" fill="#F2EFE6" opacity=".55"/>
+        <circle cx="24" cy="23.5" r="2.9" fill="#C8FF3D"/>
+      </svg>
+      <span class="brand__txt">
+        <span class="brand__name">数据隐站</span>
+        <span class="brand__en">SANITIZED_DATA</span>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="/#pipeline">产品</a>
+      <a href="/app">工作台</a>
       <a href="/pricing">价格</a>
       <a href="/mcp">MCP</a>
-      <a href="/faq">FAQ</a>
+      <a href="/docs">文档</a>
+    </nav>
+    <div class="nav__right">
+      <span class="nav__status mono"><i aria-hidden="true"></i>本机处理 · 零上传</span>
+      <a class="btn btn--signal" href="/download">获取桌面版</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero">
+  <div class="page-hero__bg" aria-hidden="true">
+    <svg viewBox="0 0 900 900"><circle cx="450" cy="450" r="220" fill="none" stroke="currentColor"/><circle cx="450" cy="450" r="360" fill="none" stroke="currentColor"/><path d="M450 40v820M40 450h820" stroke="currentColor" stroke-dasharray="5 12"/></svg>
+  </div>
+  <div class="shell page-hero__in">
+    <p class="page-hero__k mono">COMPARE / 两种处理方式</p>
+    <h1 class="page-hero__title">对比。</h1>
+    <p class="page-hero__lead">一张表说清本机处理与「把原件交给云端」的差别；另一张说清换名版与涂黑版的分工。<b>不针对具体厂商</b>，也不做合规结论。</p>
+    <div class="page-hero__strip">
+      <div class="page-hero__cell"><div class="k mono">对比表</div><div class="v"><em>2</em>张 · 处理方式 / 两个出口</div></div>
+      <div class="page-hero__cell"><div class="k mono">处理方式</div><div class="v"><em>08</em>行维度</div></div>
+      <div class="page-hero__cell"><div class="k mono">两个出口</div><div class="v"><em>05</em>行维度</div></div>
+      <div class="page-hero__cell"><div class="k mono">不承诺</div><div class="v">100% 检出 · 合规结论</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="psec psec--light" id="local-vs-cloud">
+  <div class="shell">
+    <div class="psec__head">
+      <span class="psec__idx">01</span>
+      <div>
+        <h2 class="psec__title">本机处理与云端上传。</h2>
+        <p class="psec__sub">处理方式层面的通用对比：文件在哪、什么时候处理、断网能不能用。不针对任何具体厂商。</p>
+      </div>
+      <div class="psec__meta">08 ROWS<br>本机 / 云端</div>
+    </div>
+    <table class="ptable">
+      <thead><tr><th>维度</th><th>数据隐站 · 本机脱敏</th><th>把原件交给云端 AI</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>文件位置</td>
+          <td data-th="本机脱敏">留在你的电脑；引擎只监听本机 / 本地 stdio</td>
+          <td data-th="云端 AI">先上传到服务商，再由对方处理</td>
+        </tr>
+        <tr>
+          <td>处理时机</td>
+          <td data-th="本机脱敏">交给 AI 之前，先在本机完成脱敏</td>
+          <td data-th="云端 AI">先上传，敏感信息已经离开电脑</td>
+        </tr>
+        <tr>
+          <td>给 AI 的版本</td>
+          <td data-th="本机脱敏">换名版可还原；或涂黑版不可还原</td>
+          <td data-th="云端 AI">通常是原件，或平台自行做有限处理</td>
+        </tr>
+        <tr>
+          <td>照片 EXIF / GPS</td>
+          <td data-th="本机脱敏">重编码并剥离 / 中性化；正射影像的地理标签单独处理</td>
+          <td data-th="云端 AI">取决于平台策略，不一定清理</td>
+        </tr>
+        <tr>
+          <td>扫描件 OCR</td>
+          <td data-th="本机脱敏">本机离线 OCR，逐页进度，可停</td>
+          <td data-th="云端 AI">上传后由云端 OCR</td>
+        </tr>
+        <tr>
+          <td>断网可用</td>
+          <td data-th="本机脱敏">可以；核心处理不需要外呼</td>
+          <td data-th="云端 AI">不可以，必须联网</td>
+        </tr>
+        <tr>
+          <td>适合文件</td>
+          <td data-th="本机脱敏">合同、病历、报表、照片、正射 TIF 等</td>
+          <td data-th="云端 AI">通用文本 / 图片；敏感文件需自行评估</td>
+        </tr>
+        <tr>
+          <td>边界</td>
+          <td data-th="本机脱敏">不承诺 100% 检出；重要文件需人工复核与成品复检</td>
+          <td data-th="云端 AI">数据处理与留存规则由服务商条款决定</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note-dim">联网口径：文件处理链路不发外部请求；联网只发生在检查更新、下载更新和购买页。依据见 <a href="/faq">FAQ</a> 与 <a href="/#boundary">本机边界</a>。</p>
+  </div>
+</section>
+
+<section class="psec" id="exits">
+  <div class="shell">
+    <div class="psec__head">
+      <span class="psec__idx">02</span>
+      <div>
+        <h2 class="psec__title">换名与涂黑。</h2>
+        <p class="psec__sub">同一份文件，两种交付；处理方式、可逆性、给谁看都不同，两条出口不要混用。</p>
+      </div>
+      <div class="psec__meta">05 ROWS<br>可还原 / 不可还原</div>
+    </div>
+    <table class="ptable">
+      <thead><tr><th>维度</th><th>换名版（可还原）</th><th>涂黑版（不可还原）</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>处理方式</td>
+          <td data-th="换名版">敏感值替换为可还原假名，版式保留</td>
+          <td data-th="涂黑版">破坏性重写，黑块覆盖并删除文本层</td>
+        </tr>
+        <tr>
+          <td>能否还原</td>
+          <td data-th="换名版">可以；按本机映射还原</td>
+          <td data-th="涂黑版">不可以</td>
+        </tr>
+        <tr>
+          <td>给谁看</td>
+          <td data-th="换名版">给 AI 读；后续还要按映射回填</td>
+          <td data-th="涂黑版">给对方、法院、保险公司、公开材料</td>
+        </tr>
+        <tr>
+          <td>风险</td>
+          <td data-th="换名版">映射库要保管好；还原报告含真值，不要外传</td>
+          <td data-th="涂黑版">不可逆；导出前确认版本，避免给错对象</td>
+        </tr>
+        <tr>
+          <td>典型场景</td>
+          <td data-th="换名版">让 AI 改合同、读病历、做摘要</td>
+          <td data-th="涂黑版">对外提交、归档、给非授权方</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="page-actions" style="margin-top:36px;">
+      <span class="mono">EXIT 01 / EXIT 02</span>
+      <a class="link-arrow" href="/demo">看演示 →</a>
+      <a class="link-arrow" href="/#exits">首页两个出口 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="psec psec--light" id="cannot">
+  <div class="shell">
+    <div class="psec__head">
+      <span class="psec__idx">03</span>
+      <div>
+        <h2 class="psec__title">不能承诺的。</h2>
+        <p class="psec__sub">三件必须写清楚的事：检出率随文件质量变化、去标识化不等于匿名化、三维只做有限清理。写不清的地方不写。</p>
+      </div>
+      <div class="psec__meta">03 LIMITS<br>写进合同之外</div>
+    </div>
+    <div class="plist">
+      <div class="plist__row">
+        <span class="plist__no">01</span>
+        <span class="plist__t">检出率</span>
+        <p class="plist__d">不承诺 100% 检出：检出率随文件质量变化，强侧脸、手写体、低分辨率扫描、遮挡、镜面反光都可能漏检。低置信实体进「待确认」，导出前做成品复检。</p>
+        <span class="plist__m">检出率<br>随文件质量变化</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">02</span>
+        <span class="plist__t">合规与匿名化</span>
+        <p class="plist__d">不承诺合规或匿名化。去标识化不等于匿名化；本产品不做合规结论，也不替你做「符合 PIPL」的判断。外发前请按你的行业规则与实际接收方评估。TIF 坐标默认中性化为可逆的 LOCAL_CS，只有 strip 模式不可还原。</p>
+        <span class="plist__m">去标识化 ≠ 匿名化<br>不承诺合规定论</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">03</span>
+        <span class="plist__t">倾斜摄影</span>
+        <p class="plist__d">不承诺倾斜摄影主产物。三维格式只做注释 / 名称等文本清理，以及 OBJ / PLY 顶点平移；贴图、材质、OSGB、3D Tiles、LAS / LAZ 不处理。综合完成度约 20%。</p>
+        <span class="plist__m">三维有限清理<br>不做主产物</span>
+      </div>
+    </div>
+    <div class="concl">
+      <span class="concl__k mono">CONCLUSION / 结论</span>
+      <p class="concl__v">敏感文件先在本机处理，再决定交给谁。<br><span>换名版给 AI，涂黑版给人；两条出口不要混用。</span></p>
+    </div>
+    <div class="page-actions" style="border-bottom:0;padding-top:34px;">
+      <a class="btn btn--signal" href="/download">下载桌面版</a>
+      <a class="link-arrow" href="/faq">常见问题 →</a>
+      <a class="link-arrow" href="/support-matrix">支持矩阵 →</a>
+      <a class="link-arrow" href="/pricing">价格与试用 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="page-cta">
+  <div class="shell page-cta__in">
+    <div>
+      <p class="page-cta__t">先在本机处理。</p>
+      <p class="page-cta__s">3 天全功能试用，不需要账号；断网也能处理。</p>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a class="btn btn--signal btn--lg" href="/download">下载桌面版 <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost btn--lg" href="/pricing">看价格</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer footer--v5">
+  <div class="footer-band" aria-hidden="true">
+    <span class="footer-band__big">NAMES STAY</span>
+    <span class="footer-band__big footer-band__big--lime">FILES TRAVEL</span>
+    <span class="footer-band__zh mono">名字留下 · 文件放行 · 本机处理 · 零上传</span>
+  </div>
+  <div class="shell">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="0" y="0" width="32" height="32" rx="7" fill="#101012"/>
+          <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="#F2EFE6" stroke-opacity=".38" stroke-width="1.4"/>
+          <rect x="7" y="7" width="8" height="3" rx="1.5" fill="#C8FF3D"/>
+          <rect x="7" y="12.5" width="12" height="3" rx="1.5" fill="#F2EFE6"/>
+          <rect x="7" y="18" width="9" height="3" rx="1.5" fill="#F2EFE6" opacity=".55"/>
+          <circle cx="24" cy="23.5" r="2.9" fill="#C8FF3D"/>
+        </svg>
+        <p class="footer__tag">文件在本机处理，名字不出这台机器。<br>Windows / macOS 文件脱敏软件，v1.5.5。</p>
+        <a class="btn btn--ghost btn--sm" href="/download">获取桌面版</a>
+      </div>
+      <div class="footer__col"><h4 class="mono">产品</h4><a href="/#pipeline">处理链路</a><a href="/#exits">两个出口</a><a href="/#formats">支持格式</a><a href="/pricing">价格</a></div>
+      <div class="footer__col"><h4 class="mono">工具</h4><a href="/app">工作台</a><a href="/mcp">MCP 接入</a><a href="/restore">回件还原</a><a href="/download">下载</a></div>
+      <div class="footer__col"><h4 class="mono">公司</h4><a href="/security">安全说明</a><a href="/privacy">隐私政策</a><a href="/eula">授权协议</a><a href="/license">授权说明</a></div>
+    </div>
+    <div class="footer__more mono">
+      <a href="/demo">演示</a>
       <a href="/compare">对比</a>
-      <a href="/download" class="cta">下载桌面版</a>
-    </nav></div></header>
-<main><section class="wrap faq-hero"><div class="eyebrow">COMPARE · 2026-11-14</div><h1>本机脱敏，还是把原件直接交给云端？</h1><p>不是反对用大模型，而是别把原始文件直接递过去。下面两张表，把「数据隐站」和「把原件上传给在线 AI」的差别拆开讲清楚；边界也写出来，方便你按场景选。</p></section>
-<div class="wrap compare-wrap">
-<h2>一、处理方式对比</h2><div class="table-scroll"><table class="compare"><thead><tr><th>维度</th><th>数据隐站 · 本机脱敏</th><th>把原件直接交给云端 AI</th></tr></thead><tbody>
-<tr><td>文件位置</td><td>留在你的电脑；处理引擎只监听本机 / 本地 stdio</td><td>先上传到服务商，再由对方处理</td></tr>
-<tr><td>处理时机</td><td>交给 AI 之前，先在本机完成脱敏</td><td>先上传，敏感信息已离开电脑</td></tr>
-<tr><td>给 AI 的版本</td><td>换名版：可还原；或涂黑版：不可还原</td><td>通常是原件，或平台自行做有限处理</td></tr>
-<tr><td>照片 EXIF / GPS</td><td>重编码并剥离/中性化，正射影像的地理标签单独处理</td><td>取决于平台策略，不一定清理</td></tr>
-<tr><td>扫描件 OCR</td><td>本机离线 OCR，逐页进度，可停</td><td>上传后由云端 OCR</td></tr>
-<tr><td>断网可用</td><td>可以；核心处理不需要外呼</td><td>不可以，必须联网</td></tr>
-<tr><td>适合文件</td><td>合同、病历、报表、照片、正射 TIF 等</td><td>通用文本/图片，敏感文件需自行评估</td></tr>
-<tr><td>边界</td><td>不承诺 100% 检出；重要文件需人工复核、成品复检</td><td>数据处理与留存规则由服务商条款决定</td></tr>
-</tbody></table></div><p class="compare-note">说明：上表是处理方式层面的通用对比，不针对任何具体厂商；「云端 AI」指把原件上传给在线模型/平台的常见用法。</p>
-<h2>二、换名版 vs 涂黑版</h2><div class="table-scroll"><table class="compare"><thead><tr><th>维度</th><th>换名版（可还原）</th><th>涂黑版（不可还原）</th></tr></thead><tbody>
-<tr><td>处理方式</td><td>敏感值替换为可还原假名，版式保留</td><td>破坏性重写，黑块覆盖并删除文本层</td></tr>
-<tr><td>能否还原</td><td>可以；按本机映射还原</td><td>不可以</td></tr>
-<tr><td>给谁看</td><td>给 AI 读、后续还要按映射回填</td><td>给对方、法院、保险公司、公开材料</td></tr>
-<tr><td>风险</td><td>映射库要保管好；还原报告含真值，不要外传</td><td>不可逆；导出前确认版本，避免给错对象</td></tr>
-<tr><td>典型场景</td><td>让 AI 改合同、读病历、做摘要</td><td>对外提交、归档、给非授权方</td></tr>
-</tbody></table></div><p class="compare-note">边界：涂黑版不可还原；换名版可还原但映射库只存本机。两条出口不要混用。更多细节见 <a href="/faq">FAQ</a> 与 <a href="/pricing">价格页</a>。</p>
-<p style="margin-top:26px"><a class="btn primary" href="/download">下载桌面版</a> <a class="btn" href="/pricing">看价格与试用</a> <a class="btn" href="/mcp">接入 MCP</a></p>
-</div></main>
-<footer>
-<div class="wrap inner"><span id="siteVersion">数据隐站 · Sanitized_Data v1.5.5</span><span>·</span><span>本机处理 · 不联网 · 不留存</span><span style="margin-left:auto"><a href="/faq">FAQ</a> · <a href="/compare">对比</a> · <a href="/download">下载</a></span></div>
-<div class="wrap" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font:400 11px/1.8 var(--mono);color:var(--ink-3);letter-spacing:.06em">运营主体：四川步络骞科技有限公司 · ICP 备案号：<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">蜀ICP备19033433号</a> · 联系：<a href="mailto:contact@blctek.com">contact@blctek.com</a></div>
+      <a href="/support-matrix">支持矩阵</a>
+      <a href="/faq">常见问题</a>
+      <a href="/docs">使用文档</a>
+      <a href="/changelog">更新日志</a>
+      <a href="/cases">案例</a>
+    </div>
+    <div class="footer__bottom mono">
+      <span>SANITIZED_DATA v1.5.5 · 四川步络骞科技有限公司</span>
+      <span>蜀ICP备19033433号 · 川B2-20261782 · contact@blctek.com</span>
+      <span>最后更新 2026-11-30</span>
+    </div>
+  </div>
 </footer>
-</body></html>
+<script src="/assets/app.js"></script>
+
+</body>
+</html>

@@ -4,18 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>数据隐站 · 本机文件脱敏</title>
+<meta name="theme-color" content="#070708">
 <link rel="stylesheet" href="style.css">
+
+
+
+
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body>
+<body class="v5wb wb-font-misans">
 <div class="app">
   <header class="topbar">
     <a class="homelink" href="/" title="回到首页">
       <img class="brandmark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true">
       <span class="brand">数据隐站<small>SANITIZED_DATA</small></span>
     </a>
+    <div class="wb-filetab" title="当前文件">
+      <span class="wb-filetab__dot" aria-hidden="true"></span>
+      <span class="wb-filetab__name" id="wbFileTabName">—</span>
+      <span class="wb-filetab__meta">本机</span>
+    </div>
     <div class="docno" id="docNo">No. —</div>
     <div class="spacer"></div>
     <nav class="topnav" aria-label="站点导航">
@@ -28,23 +38,45 @@
     <a class="license-chip" id="licenseChip" href="/license" title="授权状态" hidden>
       <span id="licenseChipText">授权</span>
     </a>
+    <button class="wb-focusbtn" id="btnFocus" type="button" title="专注模式（Ctrl+Shift+\）" aria-pressed="false">
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 6V3h3M13 6V3h-3M3 10v3h3M13 10v3h-3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      专注
+    </button>
     <button class="update-btn" id="btnCheckUpdate" type="button" title="检查更新">检查更新</button>
     <div class="netbadge off" id="netBadge"><span class="dot"></span><span id="netText">正在确认本机状态…</span></div>
   </header>
 
-  <nav class="steps" aria-label="流程">
-    <div class="step" data-step="1"><span class="n">1</span>投放</div>
-    <div class="step" data-step="2"><span class="n">2</span>识别</div>
-    <div class="step" data-step="3"><span class="n">3</span>对照</div>
-    <div class="step" data-step="4"><span class="n">4</span>交付</div>
-  </nav>
+  <div class="wb-shell">
+    <aside class="wb-left" aria-label="流程与工具">
+      <nav class="steps" aria-label="流程">
+        <div class="step" data-step="1"><span class="n">1</span><span class="step-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v8m0 0 3-3m-3 3L7 8M4 16h12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="step-label">投放</span></div>
+        <div class="step" data-step="2"><span class="n">2</span><span class="step-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3.5" y="4.5" width="13" height="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 8h7M6.5 11h4" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="step-label">识别</span></div>
+        <div class="step" data-step="3"><span class="n">3</span><span class="step-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3.5" y="4" width="5.2" height="12" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="11.3" y="4" width="5.2" height="12" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="step-label">对照</span></div>
+        <div class="step" data-step="4"><span class="n">4</span><span class="step-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 15V6m0 0-3 3m3-3 3 3M4 16h12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="step-label">交付</span></div>
+      </nav>
+      <div class="wb-left__foot">
+        <a class="wb-left__tool" href="/restore" title="回件还原">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M4 7h7a3.5 3.5 0 0 1 0 7H8M4 7l3-3M4 7l3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span>回件</span>
+        </a>
+        <a class="wb-left__tool" href="/license" title="授权">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><rect x="3.5" y="3" width="11" height="12" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 7h6M6 10h6M6 13h3" stroke="currentColor" stroke-width="1.1"/></svg>
+          <span>授权</span>
+        </a>
+        <button class="wb-left__tool" type="button" id="btnFocus2" title="专注模式">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M4 7V4h3M14 7V4h-3M4 11v3h3M14 11v3h-3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span>专注</span>
+        </button>
+      </div>
+    </aside>
+    <main>
 
   <main>
     <!-- ① 投放台 -->
     <section id="screen-drop" class="screen" aria-label="投放文件">
       <div class="drop-wrap">
         <div class="drop-title">把文件放进来</div>
-        <div class="drop-sub">拖进来就行 · 剩下的交给它</div>
+        <div class="drop-sub">拖入或选择文件，本机处理，不上传。</div>
         <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="拖拽文件到此，或点击选择文件">
           <div class="paperstack" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="drop-cta">拖拽文件到此，或点击选择</div>
@@ -59,7 +91,7 @@
     <!-- ② 识别中 -->
     <section id="screen-scan" class="screen" aria-label="正在识别">
       <div class="scan-card">
-        <div class="scan-head">SCANNING · 正在翻阅</div>
+        <div class="scan-head">正在识别</div>
         <div class="scan-lines" id="scanLines" aria-live="polite"></div>
         <div class="scan-bar"><i id="scanProgress"></i></div>
         <div class="scan-foot"><span id="scanStage">正在接收文件…</span><span class="spacer"></span><span id="scanCount">—</span></div>
@@ -124,7 +156,8 @@
         <button class="btn primary" id="btnExport">交 付 →</button>
       </div>
     </section>
-  </main>
+    </main>
+  </div>
 
   <footer class="statusbar">
     <span class="netdot" id="footDot"></span>
@@ -138,7 +171,7 @@
 <div class="modal" id="modalExport" role="dialog" aria-modal="true" aria-label="交付">
   <div class="modal-card">
     <h3>交付</h3>
-    <div class="sub">同一份文件，两个去处。选错会出事，所以分成两张卡。</div>
+    <div class="sub">同一份文件，两个出口。按用途选择，不要混用。</div>
     <div class="modes2">
       <div class="card" id="cardAi" data-export="ai" role="button" tabindex="0">
         <div class="ct">给 AI 读</div>
@@ -192,5 +225,6 @@
 <div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><span class="toast-actions" id="toastActions"></span></div>
 
 <script src="app.js" defer></script>
+<script src="hybrid.js" defer></script>
 </body>
 </html>

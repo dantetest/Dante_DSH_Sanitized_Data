@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="icon-title">
+  <title id="icon-title">数据隐站 Sanitized_Data</title>
+  <!-- V5 方案 A-light：同几何，米纸卡片，给浅色顶栏（/demo/workspace）用 -->
+  <rect x="0" y="0" width="32" height="32" rx="7" fill="#FBF7EC"/>
+  <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="#CFC3A9" stroke-width="1.5"/>
+  <rect x="7" y="7" width="8" height="3" rx="1.5" fill="#C8FF3D"/>
+  <rect x="7" y="12.5" width="12" height="3" rx="1.5" fill="#1A1714"/>
+  <rect x="7" y="18" width="9" height="3" rx="1.5" fill="#8C8272"/>
+  <circle cx="24" cy="23.5" r="2.9" fill="#C8FF3D"/>
+</svg>

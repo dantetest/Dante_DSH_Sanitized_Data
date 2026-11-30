@@ -28,6 +28,40 @@ def _app_version() -> str:
 APP_VERSION = _app_version()
 print(f"[spec] APP_VERSION = {APP_VERSION}")
 
+# 前端暂存：app/web 里可能有运行时回滚备份（_backup_*/）与缓存目录。
+# 直接整目录打包会把「旧版页面」一起发出去（还能通过 /_backup_*/ 访问），
+# 所以先复制到 build/_web_stage 并排除这些目录，再作为 datas 源。
+import shutil  # noqa: E402
+
+WEB_SRC = APP / "web"
+WEB_STAGE_PARENT = ROOT / "build" / "_web_stage"
+WEB_STAGE = WEB_STAGE_PARENT / "web"
+_EXCLUDE_DIRS = ("__pycache__",)
+
+
+def _is_runtime_dir(name: str) -> bool:
+    return name.startswith("_backup_") or name in _EXCLUDE_DIRS
+
+
+def _stage_web() -> Path:
+    if WEB_STAGE_PARENT.exists():
+        shutil.rmtree(WEB_STAGE_PARENT)
+    WEB_STAGE_PARENT.mkdir(parents=True, exist_ok=True)
+    skipped = []
+    shutil.copytree(
+        WEB_SRC, WEB_STAGE,
+        ignore=lambda d, names: [n for n in names if _is_runtime_dir(n)],
+    )
+    for entry in WEB_SRC.iterdir():
+        if entry.is_dir() and _is_runtime_dir(entry.name):
+            skipped.append(entry.name)
+    files = sum(1 for p in WEB_STAGE.rglob("*") if p.is_file())
+    print(f"[spec] web 暂存 {files} 个文件；已排除运行时目录: {skipped or '无'}")
+    return WEB_STAGE
+
+
+WEB_DIR = _stage_web()
+
 # 图标资产：唯一图源 desktop/assets/app.svg，派生 app.ico / app.icns（重建方法见
 # docs/research/06-图标适配检查与替换记录.md）。Windows 用 ico，macOS 用 icns。
 ASSETS = ROOT / "desktop" / "assets"
@@ -38,7 +72,7 @@ if str(APP / "server") not in sys.path:
     sys.path.insert(0, str(APP / "server"))
 
 datas = [
-    (str(APP / "web"), "web"),                                   # 前端
+    (str(WEB_DIR), "web"),                                   # 前端（已排除 _backup_*）
     (str(APP / "server" / "yinzhan" / "rules"), "yinzhan/rules"),  # 规则包
     # L3：安装包内置默认商业服务地址（部署后可被同目录 commercial.json 覆盖）
     (str(ROOT / "desktop" / "commercial.json"), "."),

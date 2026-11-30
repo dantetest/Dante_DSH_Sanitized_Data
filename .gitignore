@@ -24,3 +24,8 @@ _telegram_setup/
 # 本机 MCP 联调临时产物（含密钥/映射库，绝不入库）
 _mcp_probe/
 
+# OpenList 更新服务器上传工具的口令（绝不入库）
+tools/openlist_upload.secret.json
+
+# ── 前端切换自动生成的回滚备份（运行时产物，不入库）──
+Sanitized_Data/app/web/_backup_*/

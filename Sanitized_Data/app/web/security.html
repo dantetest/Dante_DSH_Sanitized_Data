@@ -2,41 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070708">
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className += " js";</script>
 <title>安全说明 · 数据隐站</title>
 <meta name="description" content="数据隐站的本机处理边界：不上传文件、不采集遥测、临时文件清理、换名/涂黑双出口；不承诺合规或 100% 检出。v1.5.5。">
-
-<link rel="stylesheet" href="/site.css">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-.geo-hero{padding:54px 0 26px;border-bottom:1px solid var(--rule)}
-.geo-hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.2;margin:10px 0 14px}
-.geo-hero p{max-width:820px;color:var(--ink-2);font-size:16px;line-height:1.9}
-.geo-wrap{max-width:1000px;margin:34px auto 64px}
-.geo-wrap .lead{font-size:15px;line-height:1.9}
-.geo-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.8;margin-top:12px}
-.geo-table th,.geo-table td{border-bottom:1px solid var(--rule);padding:11px 12px;text-align:left;vertical-align:top}
-.geo-table th{background:#f2ece1;font-weight:700;white-space:nowrap}
-.geo-table td:first-child{font-weight:600}
-.table-scroll{overflow-x:auto;border:1px solid var(--rule);margin-top:12px}
-.geo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
-.geo-card{border:1px solid var(--rule);background:rgba(255,252,244,.62);padding:18px 16px}
-.geo-card .k{font:400 10px/1 var(--mono);letter-spacing:.2em;color:var(--seal);margin-bottom:8px}
-.geo-card h3{font-size:16px;margin-bottom:6px}
-.geo-card p,.geo-card li{font-size:13px;line-height:1.8;color:var(--ink-2)}
-.geo-card ul{padding-left:18px}
-.geo-note{border-left:3px solid var(--seal);background:rgba(178,58,46,.05);padding:12px 16px;font-size:13px;line-height:1.9;color:var(--ink-2);margin:20px 0}
-.legal-body{max-width:900px;margin:30px auto 64px;font-size:14px;line-height:1.95;color:var(--ink-2)}
-.legal-body h1,.legal-body h2,.legal-body h3{color:var(--ink);margin:26px 0 10px;line-height:1.4}
-.legal-body h2{font-size:22px}.legal-body h3{font-size:17px}.legal-body p{margin:10px 0}.legal-body ul{padding-left:22px;margin:10px 0}.legal-body li{margin:4px 0}.legal-body table{border-collapse:collapse;width:100%;font-size:13px}.legal-body th,.legal-body td{border:1px solid var(--rule);padding:8px 10px;text-align:left}.draft-banner{background:#B23A2E;color:#fff;font:400 12px/1.7 var(--mono);padding:10px 16px;margin:18px auto;max-width:900px;letter-spacing:.04em}
-.changelog{max-width:900px;margin:30px auto 64px}
-.log-item{border-left:2px solid var(--rule);padding:0 0 26px 22px;position:relative}
-.log-item::before{content:'';position:absolute;left:-5px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--seal)}
-.log-item .v{font:700 18px/1.4 var(--mono);color:var(--ink)}.log-item .d{font:400 11px/1.8 var(--mono);color:var(--ink-3);margin:2px 0 8px}.log-item p,.log-item li{font-size:14px;line-height:1.9;color:var(--ink-2)}.log-item ul{padding-left:18px}
-@media(max-width:760px){.geo-hero{padding:34px 0 20px}.geo-hero h1{font-size:30px}.geo-grid{grid-template-columns:1fr}.geo-wrap{margin:24px auto 48px}.legal-body{margin:20px auto 48px}}
-</style>
 <link rel="canonical" href="https://sd.blctek.com/security">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数据隐站">
@@ -48,40 +20,248 @@
 <meta name="twitter:title" content="安全说明 · 数据隐站">
 <meta name="twitter:description" content="数据隐站的本机处理边界：不上传文件、不采集遥测、临时文件清理、换名/涂黑双出口；不承诺合规或 100% 检出。v1.5.5。">
 <meta name="twitter:image" content="https://sd.blctek.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/v5.css">
+<link rel="stylesheet" href="/assets/pages-v5.css">
+
 </head>
-<body>
-<header class="sitebar"><div class="inner">
-<a class="logo" href="/"><img class="brandmark" src="/logo.svg" width="38" height="38" alt="数据隐站"><span class="name">数据隐站<small>SANITIZED_DATA</small></span></a>
-<nav>
-      <a href="/">首页</a>
-      <a href="/demo">演示</a>
-      <a href="/download">下载</a>
+<body class="v5">
+<a class="skip" href="#main">跳到正文</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <div class="shell nav__in">
+    <a class="brand" href="/" aria-label="数据隐站首页">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="0" y="0" width="32" height="32" rx="7" fill="#101012"/>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="#F2EFE6" stroke-opacity=".38" stroke-width="1.4"/>
+        <rect x="7" y="7" width="8" height="3" rx="1.5" fill="#C8FF3D"/>
+        <rect x="7" y="12.5" width="12" height="3" rx="1.5" fill="#F2EFE6"/>
+        <rect x="7" y="18" width="9" height="3" rx="1.5" fill="#F2EFE6" opacity=".55"/>
+        <circle cx="24" cy="23.5" r="2.9" fill="#C8FF3D"/>
+      </svg>
+      <span class="brand__txt">
+        <span class="brand__name">数据隐站</span>
+        <span class="brand__en">SANITIZED_DATA</span>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="/#pipeline">产品</a>
+      <a href="/app">工作台</a>
       <a href="/pricing">价格</a>
       <a href="/mcp">MCP</a>
-      <a href="/faq">FAQ</a>
-      <a href="/compare">对比</a>
-      <a href="/download" class="cta">下载桌面版</a>
+      <a href="/docs">文档</a>
     </nav>
-</div></header>
-<main>
-<section class="wrap geo-hero"><div class="eyebrow">SECURITY · 本机处理</div><h1>文件不出电脑，AI 只拿到处理过的那一份</h1><p>数据隐站把「文件 → AI」这一段拆成：本机识别 → 本机脱敏 → 换名/涂黑 → 再交给 AI。处理引擎只监听本机或走本地 stdio，不上传文件、不采集遥测。</p></section>
-<div class="wrap geo-wrap">
-<div class="geo-grid">
-<div class="geo-card"><div class="k">STEP 01</div><h3>本机识别</h3><p>PDF/Word/Excel/图片/正射 TIF 在本机解析；扫描件走离线 OCR；识别位置在页面标红框。</p></div>
-<div class="geo-card"><div class="k">STEP 02</div><h3>两个出口</h3><p>换名版：可还原，给 AI 读；涂黑版：破坏性重写，不可还原，给人看。导出前再做一次成品复检。</p></div>
-<div class="geo-card"><div class="k">STEP 03</div><h3>再交给 AI</h3><p>AI 拿到的是换名/涂黑后的副本；原始文件、映射库、还原报告都留在本机。</p></div>
-</div>
-<h2>本机边界</h2><div class="table-scroll"><table class="geo-table"><thead><tr><th>项</th><th>做法</th><th>边界</th></tr></thead><tbody>
-<tr><td>文件上传</td><td>不上传；处理引擎只监听 127.0.0.1 或本地 stdio</td><td>唯一联网是用户主动点「购买」的商业服务页，仅订单、不涉及文件</td></tr>
-<tr><td>遥测</td><td>不采集遥测</td><td>以断网实测与隐私说明为准</td></tr>
-<tr><td>临时副本</td><td>退出时清理</td><td>异常退出/系统崩溃后的残留由用户自行检查</td></tr>
-<tr><td>映射库</td><td>只存本机；换名版可还原</td><td>还原报告可能含真值，不要回传云端</td></tr>
-<tr><td>涂黑版</td><td>破坏性重写，文本层真删除</td><td>不可还原；导出前确认版本</td></tr>
-</tbody></table></div>
-<div class="geo-note">我们只承诺「技术上把敏感信息隐去」，不承诺合规/PIPL，也不承诺 100% 检出。强侧脸、手写、低质量扫描、遮挡、窗外景观等可能漏检，重要文件请人工复核。</div>
-<p><a class="btn primary" href="/download">下载桌面版</a> <a class="btn" href="/faq">看 FAQ</a> <a class="btn" href="/compare">看对比</a></p>
-</div>
+    <div class="nav__right">
+      <span class="nav__status mono"><i aria-hidden="true"></i>本机处理 · 零上传</span>
+      <a class="btn btn--signal" href="/download">获取桌面版</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="page-hero">
+  <div class="page-hero__bg" aria-hidden="true">
+    <svg viewBox="0 0 900 900"><circle cx="450" cy="450" r="200" fill="none" stroke="currentColor"/><circle cx="450" cy="450" r="330" fill="none" stroke="currentColor"/><path d="M450 40v820M40 450h820" stroke="currentColor" stroke-dasharray="5 12"/></svg>
+  </div>
+  <div class="shell page-hero__in">
+    <p class="page-hero__k mono">SECURITY / 安全说明</p>
+    <h1 class="page-hero__title">文件不出电脑。</h1>
+    <p class="page-hero__lead">数据隐站把「文件 → AI」这一段拆成：本机识别 → 本机脱敏 → 换名 / 涂黑 → 再交给 AI。处理引擎只监听本机或走本地 stdio，不上传文件、不采集遥测。<b>不承诺合规或 100% 检出。</b></p>
+    <div class="page-hero__strip">
+      <div class="page-hero__cell"><div class="k mono">文件上传</div><div class="v"><em>0</em>B · 处理链路不上传</div></div>
+      <div class="page-hero__cell"><div class="k mono">遥测</div><div class="v"><em>0</em>项 · 不采集</div></div>
+      <div class="page-hero__cell"><div class="k mono">监听地址</div><div class="v">127.0.0.1 · 本地 stdio</div></div>
+      <div class="page-hero__cell"><div class="k mono">当前版本</div><div class="v">v1.5.5 · 2026-11-14</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell"><div class="page-actions">
+  <a class="btn btn--signal" href="#boundary">看本机边界</a>
+  <a class="link-arrow" href="/compare">本机 vs 云端 →</a>
+  <a class="link-arrow" href="/privacy">隐私政策 →</a>
+  <a class="link-arrow" href="/faq">常见问题 →</a>
+  <span class="mono">LOCAL-FIRST · 不承诺合规</span>
+</div></div>
+
+<section class="psec psec--light" id="pipeline">
+  <div class="shell">
+    <div class="psec__head">
+      <span class="psec__idx">01</span>
+      <div>
+        <h2 class="psec__title">处理链路。</h2>
+        <p class="psec__sub">三步都在本机完成；交出去的是换名 / 涂黑后的副本。</p>
+      </div>
+      <div class="psec__meta">03 STEPS<br>全部在本机</div>
+    </div>
+    <div class="plist">
+      <div class="plist__row">
+        <span class="plist__no">01</span>
+        <span class="plist__t">本机识别</span>
+        <p class="plist__d">PDF / Word / Excel / 图片 / 正射 TIF 在本机解析；扫描件走离线 OCR；识别位置在页面标红框。</p>
+        <span class="plist__m">本机解析<br>离线 OCR</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">02</span>
+        <span class="plist__t">两个出口</span>
+        <p class="plist__d">换名版：可还原，给 AI 读；涂黑版：破坏性重写，不可还原，给人看。导出前再做一次成品复检。</p>
+        <span class="plist__m">可还原<br>不可还原</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">03</span>
+        <span class="plist__t">再交给 AI</span>
+        <p class="plist__d">AI 拿到的是换名 / 涂黑后的副本；原始文件、映射库、还原报告都留在本机。</p>
+        <span class="plist__m">原始文件<br>不出本机</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="psec" id="boundary">
+  <div class="shell">
+    <div class="psec__head">
+      <span class="psec__idx">02</span>
+      <div>
+        <h2 class="psec__title">本机边界。</h2>
+        <p class="psec__sub">按项写清做法与边界，能核对的行为才写。</p>
+      </div>
+      <div class="psec__meta">05 ROWS<br>做法 / 边界</div>
+    </div>
+    <table class="ptable">
+      <thead><tr><th>项</th><th>做法</th><th>边界</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>文件上传</td>
+          <td data-th="做法">不上传；处理引擎只监听 127.0.0.1 或本地 stdio</td>
+          <td data-th="边界">联网只发生在检查更新、下载更新和购买页，均不含文件内容</td>
+        </tr>
+        <tr>
+          <td>遥测</td>
+          <td data-th="做法">不采集遥测</td>
+          <td data-th="边界">以断网实测与隐私说明为准</td>
+        </tr>
+        <tr>
+          <td>临时副本</td>
+          <td data-th="做法">退出时清理</td>
+          <td data-th="边界">异常退出 / 系统崩溃后的残留由用户自行检查</td>
+        </tr>
+        <tr>
+          <td>映射库</td>
+          <td data-th="做法">只存本机；换名版可还原</td>
+          <td data-th="边界">还原报告可能含真值，不要回传云端</td>
+        </tr>
+        <tr>
+          <td>涂黑版</td>
+          <td data-th="做法">破坏性重写，文本层真删除</td>
+          <td data-th="边界">不可还原；导出前确认版本</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <span class="callout__k mono">SCOPE / 截止线</span>
+      <p class="callout__v">我们只承诺「技术上把敏感信息隐去」，不承诺合规 / PIPL，也不承诺 100% 检出。强侧脸、手写、低质量扫描、遮挡、窗外景观等可能漏检，重要文件请人工复核。</p>
+    </div>
+  </div>
+</section>
+
+<section class="psec psec--light" id="limits">
+  <div class="shell">
+    <div class="psec__head">
+      <span class="psec__idx">03</span>
+      <div>
+        <h2 class="psec__title">不能承诺的。</h2>
+        <p class="psec__sub">检出率、合规结论与第三方边界，都是使用前要知道的限制。</p>
+      </div>
+      <div class="psec__meta">03 LIMITS<br>写清楚</div>
+    </div>
+    <div class="plist">
+      <div class="plist__row">
+        <span class="plist__no">01</span>
+        <span class="plist__t">检出率</span>
+        <p class="plist__d">不承诺 100% 检出。强侧脸、手写、低质量扫描、遮挡、窗外景观等可能漏检；重要文件请人工复核，导出前做成品复检。</p>
+        <span class="plist__m">随文件质量变化<br>人工复核</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">02</span>
+        <span class="plist__t">合规结论</span>
+        <p class="plist__d">不承诺合规 / PIPL。去标识化不等于匿名化；处理后的文件是否可对外提供，由你与所在机构的规则判断。</p>
+        <span class="plist__m">不做合规结论<br>去标识化 ≠ 匿名化</span>
+      </div>
+      <div class="plist__row">
+        <span class="plist__no">03</span>
+        <span class="plist__t">第三方 AI</span>
+        <p class="plist__d">交给 AI 的换名版由你上传到你选择的客户端；那些软件的数据规则由各自提供方决定，不在本产品控制范围内。</p>
+        <span class="plist__m">第三方条款<br>由你选择</span>
+      </div>
+    </div>
+    <div class="callout callout--dark">
+      <span class="callout__k mono">CHECK / 发布前</span>
+      <p class="callout__v">判断一个 PDF 是否真涂黑，可以复制涂黑处看是否还有字，再看文档属性与附件是否残留；任何文件外发前，先确认版本与接收方。</p>
+    </div>
+    <div class="page-actions" style="border-bottom:0;padding-top:34px;">
+      <a class="btn btn--signal" href="/download">下载桌面版</a>
+      <a class="link-arrow" href="/faq">看 FAQ →</a>
+      <a class="link-arrow" href="/compare">看对比 →</a>
+      <a class="link-arrow" href="/support-matrix">支持矩阵 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="page-cta">
+  <div class="shell page-cta__in">
+    <div>
+      <p class="page-cta__t">先核对，再外发。</p>
+      <p class="page-cta__s">处理链路不上传文件；联网只在检查更新、下载更新与购买页。</p>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a class="btn btn--signal btn--lg" href="/download">下载桌面版 <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost btn--lg" href="/privacy">看隐私政策</a>
+    </div>
+  </div>
+</section>
 </main>
-<footer><div class="wrap inner"><span>数据隐站 · Sanitized_Data v1.5.5</span><span>·</span><span>本机处理 · 不联网 · 不留存</span><span style="margin-left:auto"><a href="/demo">演示</a> · <a href="/download">下载</a> · <a href="/faq">FAQ</a></span></div>
-<div class="wrap" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font:400 11px/1.8 var(--mono);color:var(--ink-3);letter-spacing:.06em">运营主体：四川步络骞科技有限公司 · ICP 备案号：<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">蜀ICP备19033433号</a> · 联系：<a href="mailto:contact@blctek.com">contact@blctek.com</a></div></footer>
-</body></html>
+<footer class="footer footer--v5">
+  <div class="footer-band" aria-hidden="true">
+    <span class="footer-band__big">NAMES STAY</span>
+    <span class="footer-band__big footer-band__big--lime">FILES TRAVEL</span>
+    <span class="footer-band__zh mono">名字留下 · 文件放行 · 本机处理 · 零上传</span>
+  </div>
+  <div class="shell">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="0" y="0" width="32" height="32" rx="7" fill="#101012"/>
+          <rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="#F2EFE6" stroke-opacity=".38" stroke-width="1.4"/>
+          <rect x="7" y="7" width="8" height="3" rx="1.5" fill="#C8FF3D"/>
+          <rect x="7" y="12.5" width="12" height="3" rx="1.5" fill="#F2EFE6"/>
+          <rect x="7" y="18" width="9" height="3" rx="1.5" fill="#F2EFE6" opacity=".55"/>
+          <circle cx="24" cy="23.5" r="2.9" fill="#C8FF3D"/>
+        </svg>
+        <p class="footer__tag">文件在本机处理，名字不出这台机器。<br>Windows / macOS 文件脱敏软件，v1.5.5。</p>
+        <a class="btn btn--ghost btn--sm" href="/download">获取桌面版</a>
+      </div>
+      <div class="footer__col"><h4 class="mono">产品</h4><a href="/#pipeline">处理链路</a><a href="/#exits">两个出口</a><a href="/#formats">支持格式</a><a href="/pricing">价格</a></div>
+      <div class="footer__col"><h4 class="mono">工具</h4><a href="/app">工作台</a><a href="/mcp">MCP 接入</a><a href="/restore">回件还原</a><a href="/download">下载</a></div>
+      <div class="footer__col"><h4 class="mono">公司</h4><a href="/security">安全说明</a><a href="/privacy">隐私政策</a><a href="/eula">授权协议</a><a href="/license">授权说明</a></div>
+    </div>
+    <div class="footer__more mono">
+      <a href="/demo">演示</a>
+      <a href="/compare">对比</a>
+      <a href="/support-matrix">支持矩阵</a>
+      <a href="/faq">常见问题</a>
+      <a href="/docs">使用文档</a>
+      <a href="/changelog">更新日志</a>
+      <a href="/cases">案例</a>
+    </div>
+    <div class="footer__bottom mono">
+      <span>SANITIZED_DATA v1.5.5 · 四川步络骞科技有限公司</span>
+      <span>蜀ICP备19033433号 · 川B2-20261782 · contact@blctek.com</span>
+      <span>最后更新 2026-11-30</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js"></script>
+
+</body>
+</html>

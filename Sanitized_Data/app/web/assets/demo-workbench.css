@@ -1,0 +1,300 @@
+/* /demo · 按当前工作台标准（MiSans / 方形面板 / 文件 tab / 步骤条 / 柠檬绿）
+   保留 demo_ai.js 的全部 DOM/ID，文档保持纸面。 */
+
+@font-face { font-family: "MiSans Demo"; src: url("/assets/functional/fonts/MiSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MiSans Demo"; src: url("/assets/functional/fonts/MiSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "MiSans Demo"; src: url("/assets/functional/fonts/MiSans-Semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "MiSans Demo"; src: url("/assets/functional/fonts/MiSans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+body.site-functional--demo {
+  --demo-bg: #070708;
+  --demo-panel: #0B0B0C;
+  --demo-line: #2A2A2C;
+  --demo-fg: #F2EFE6;
+  --demo-fg2: #B9B4AA;
+  --demo-fg3: #8A857A;
+  --demo-lime: #C8FF3D;
+  font-family: "Inter", "MiSans Demo", "Noto Sans SC", "Microsoft YaHei UI", sans-serif !important;
+  background: #070708 !important;
+  color: #F2EFE6 !important;
+}
+body.site-functional--demo .mono,
+body.site-functional--demo code,
+body.site-functional--demo .eyebrow,
+body.site-functional--demo .root-kicker,
+body.site-functional--demo .root-note,
+body.site-functional--demo .branch-kicker,
+body.site-functional--demo .node-link,
+body.site-functional--demo .tiny,
+body.site-functional--demo .label { font-family: "IBM Plex Mono", "Cascadia Mono", monospace; }
+
+/* 顶栏靠工作台密度 */
+body.site-functional--demo .nav__in { height: 64px; }
+body.site-functional--demo .strip,
+body.site-functional--demo .strip .inner { background: #070708 !important; border-color: #2A2A2C !important; }
+body.site-functional--demo .strip .inner { height: 48px; gap: 14px; }
+body.site-functional--demo .strip .badge { background: #C8FF3D !important; color: #070708 !important; }
+body.site-functional--demo .sbtn { background: #101012 !important; border-color: #2A2A2C !important; color: #B9B4AA !important; border-radius: 3px !important; height: 30px; }
+body.site-functional--demo .sbtn:hover { border-color: #3A3A3C !important; color: #F2EFE6 !important; }
+body.site-functional--demo .sbtn.home { background: #101012 !important; }
+
+/* 页面容器：从营销页改为工具页 */
+body.site-functional--demo .wrap {
+  max-width: 1320px;
+  padding: 26px 32px 48px;
+}
+body.site-functional--demo .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 34px;
+  align-items: start;
+  padding: 0 0 24px !important;
+  margin-bottom: 22px !important;
+  border-bottom: 1px solid #2A2A2C !important;
+  background: transparent !important;
+}
+body.site-functional--demo .hero .eyebrow {
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: #C8FF3D !important;
+  margin-bottom: 10px;
+}
+body.site-functional--demo .hero h1 {
+  font-family: "MiSans Demo", "Inter", sans-serif !important;
+  font-size: clamp(30px, 3.1vw, 42px) !important;
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.02em !important;
+  color: #F2EFE6 !important;
+  max-width: 760px;
+}
+body.site-functional--demo .hero h1 .red { color: #C8FF3D !important; }
+body.site-functional--demo .hero .lead {
+  margin-top: 14px;
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #B9B4AA !important;
+}
+body.site-functional--demo .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+body.site-functional--demo .badges span,
+body.site-functional--demo .badge {
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid #3A3A3C !important;
+  border-radius: 2px;
+  background: #101012 !important;
+  color: #B9B4AA !important;
+  font: 400 11px/1 "IBM Plex Mono", monospace;
+}
+
+/* 右侧两个出口：检查器面板 */
+body.site-functional--demo .seal-box {
+  background: #101012 !important;
+  border: 1px solid #2A2A2C !important;
+  border-radius: 3px !important;
+  padding: 18px 18px 14px !important;
+  color: #F2EFE6 !important;
+}
+body.site-functional--demo .seal-box .stamp {
+  float: right;
+  border: 1px solid #3E4A1A !important;
+  color: #C8FF3D !important;
+  font: 400 10px/1 "IBM Plex Mono", monospace;
+  padding: 4px 7px;
+  transform: rotate(-2deg);
+}
+body.site-functional--demo .seal-box .tiny { color: #8A857A !important; font-size: 9px; letter-spacing: .12em; }
+body.site-functional--demo .seal-box h2 {
+  margin: 6px 0 12px;
+  color: #F2EFE6 !important;
+  font: 600 20px/1.3 "MiSans Demo", sans-serif;
+  letter-spacing: 0;
+}
+body.site-functional--demo .seal-box .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #2A2A2C;
+  font-size: 12px;
+  color: #8A857A;
+}
+body.site-functional--demo .seal-box .row b { color: #F2EFE6; font-weight: 500; }
+body.site-functional--demo .seal-box .row:nth-child(3) b { color: #C8FF3D; }
+body.site-functional--demo .seal-box .row:last-child b { color: #C8FF3D; }
+
+/* 步骤条：工作台式 */
+body.site-functional--demo .steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  margin: 0 0 18px;
+  border: 1px solid #2A2A2C;
+  background: #0B0B0C;
+  border-radius: 3px;
+  width: fit-content;
+}
+body.site-functional--demo .step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-right: 1px solid #2A2A2C;
+  color: #8A857A !important;
+  font: 400 11px/1 "IBM Plex Mono", monospace;
+  letter-spacing: .06em;
+}
+body.site-functional--demo .step b {
+  width: 18px; height: 18px;
+  display: grid; place-items: center;
+  border: 1px solid #3A3A3C;
+  border-radius: 2px;
+  font-size: 10px;
+  color: #8A857A;
+}
+body.site-functional--demo .step.on { color: #F2EFE6 !important; }
+body.site-functional--demo .step.on b { background: #C8FF3D; border-color: #C8FF3D; color: #070708; }
+body.site-functional--demo .step-arrow { display: none; }
+
+/* 场景 tabs */
+body.site-functional--demo .tabs {
+  display: inline-flex;
+  border: 1px solid #2A2A2C;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0B0B0C;
+  margin: 0 0 14px;
+}
+body.site-functional--demo .tab {
+  border: 0;
+  border-right: 1px solid #2A2A2C;
+  background: transparent;
+  color: #8A857A;
+  padding: 9px 13px;
+  font: 400 12px/1 "MiSans Demo", sans-serif;
+  cursor: pointer;
+}
+body.site-functional--demo .tab:last-child { border-right: 0; }
+body.site-functional--demo .tab.on { background: #C8FF3D; color: #070708; }
+
+/* 文档树：深色工作台容器 + 纸面文档 */
+body.site-functional--demo .tree-wrap {
+  border: 1px solid #2A2A2C;
+  border-radius: 3px;
+  background: #0B0B0C;
+  padding: 18px;
+}
+body.site-functional--demo .tree { gap: 18px; }
+body.site-functional--demo .root-node,
+body.site-functional--demo .branch {
+  background: #101012 !important;
+  border: 1px solid #2A2A2C !important;
+  border-radius: 3px !important;
+  color: #F2EFE6 !important;
+}
+body.site-functional--demo .root-label,
+body.site-functional--demo .branch-head {
+  background: #0B0B0C !important;
+  border-bottom: 1px solid #2A2A2C !important;
+  color: #B9B4AA !important;
+}
+body.site-functional--demo .root-kicker,
+body.site-functional--demo .branch-kicker { color: #8A857A !important; }
+body.site-functional--demo .root-note { color: #8A857A !important; }
+body.site-functional--demo .branch-head b { color: #F2EFE6 !important; }
+body.site-functional--demo .branch-status.ok { color: #C8FF3D !important; border-color: #3E4A1A !important; }
+body.site-functional--demo .branch-status.bad { color: #FF8A76 !important; border-color: #5A2A22 !important; }
+
+body.site-functional--demo .doc,
+body.site-functional--demo .doc .paper { border-radius: 2px; }
+body.site-functional--demo .doc .paper {
+  background: #FBF7EC !important;
+  color: #1A1714 !important;
+  border: 1px solid #CFC3A9 !important;
+}
+body.site-functional--demo .doc .paper h3 { color: #1A1714 !important; font-family: "MiSans Demo", sans-serif; }
+body.site-functional--demo .doc .ph { background: #0B0B0C !important; color: #8A857A !important; border-color: #2A2A2C !important; }
+
+body.site-functional--demo .node-link { color: #8A857A !important; }
+body.site-functional--demo .node-dot { background: #C8FF3D !important; }
+body.site-functional--demo .node-dot.bad { background: #FF8A76 !important; }
+
+/* Agent 对话：工作台检查器/终端式 */
+body.site-functional--demo .chat-card {
+  background: #101012 !important;
+  border: 1px solid #2A2A2C !important;
+  border-radius: 3px !important;
+  color: #F2EFE6 !important;
+  box-shadow: none !important;
+}
+body.site-functional--demo .chat-card.success { border-top: 2px solid #C8FF3D !important; }
+body.site-functional--demo .chat-card.fail { border-top: 2px solid #FF8A76 !important; }
+body.site-functional--demo .chat-head {
+  background: #0B0B0C !important;
+  border-bottom: 1px solid #2A2A2C !important;
+  color: #B9B4AA !important;
+}
+body.site-functional--demo .agent-avatar { background: #C8FF3D !important; color: #070708 !important; border-radius: 2px; }
+body.site-functional--demo .agent-avatar.bad { background: #FF8A76 !important; color: #070708 !important; }
+body.site-functional--demo .agent-id b { color: #F2EFE6 !important; }
+body.site-functional--demo .agent-id small { color: #8A857A !important; }
+body.site-functional--demo .chat-status { border-radius: 2px; }
+body.site-functional--demo .thread,
+body.site-functional--demo .thread p,
+body.site-functional--demo .thread li { color: #B9B4AA !important; }
+body.site-functional--demo .thread b { color: #F2EFE6 !important; }
+body.site-functional--demo .composer {
+  background: #0B0B0C !important;
+  border-color: #2A2A2C !important;
+  color: #8A857A !important;
+}
+
+/* 本机映射 / 摘要 / FAQ */
+body.site-functional--demo .mapping,
+body.site-functional--demo .summary,
+body.site-functional--demo .faq,
+body.site-functional--demo .cta {
+  background: #101012 !important;
+  border: 1px solid #2A2A2C !important;
+  border-radius: 3px !important;
+  color: #F2EFE6 !important;
+}
+body.site-functional--demo .mapping .label { color: #8A857A !important; }
+body.site-functional--demo .pair { border-color: #2A2A2C !important; }
+body.site-functional--demo .pair b,
+body.site-functional--demo .pair span { color: #B9B4AA !important; }
+body.site-functional--demo .summary h2,
+body.site-functional--demo .faq h2 { color: #F2EFE6 !important; font-family: "MiSans Demo", sans-serif; }
+body.site-functional--demo .summary p,
+body.site-functional--demo .faq p { color: #B9B4AA !important; }
+body.site-functional--demo .faq details { border-color: #2A2A2C !important; }
+
+/* 按钮 */
+body.site-functional--demo .btn,
+body.site-functional--demo .cta .btn {
+  border-radius: 3px !important;
+  background: #101012 !important;
+  border: 1px solid #3A3A3C !important;
+  color: #F2EFE6 !important;
+}
+body.site-functional--demo .btn.primary,
+body.site-functional--demo .cta .btn.primary,
+body.site-functional--demo .btn--signal {
+  background: #C8FF3D !important;
+  border-color: #C8FF3D !important;
+  color: #070708 !important;
+}
+
+/* 工具页不显示营销大页脚 */
+body.site-functional--demo .footer--v5 { display: none !important; }
+body.site-functional--demo .scan { border-radius: 3px; }
+
+@media (max-width: 960px) {
+  body.site-functional--demo .hero { grid-template-columns: 1fr; gap: 18px; }
+  body.site-functional--demo .wrap { padding: 22px 18px 40px; }
+  body.site-functional--demo .seal-box { order: -1; }
+}

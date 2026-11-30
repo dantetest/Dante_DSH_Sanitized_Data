@@ -1,0 +1,285 @@
+/* 8 个功能页 V5 深色改造：保留原 DOM/JS，替换旧「档案纸」皮肤。
+   /demo/workspace 另用 demo-workspace-v5.css。 */
+
+body.site-functional {
+  --paper: #070708;
+  --paper-hi: #101012;
+  --paper-lo: #151517;
+  --ink: #F2EFE6;
+  --ink-2: #B9B4AA;
+  --ink-3: #8A857A;
+  --rule: #2A2A2C;
+  --seal: #C8FF3D;
+  --seal-hi: #D7FF6A;
+  --ok: #C8FF3D;
+  background: #070708 !important;
+  color: #F2EFE6 !important;
+}
+body.site-functional .nav { background: #070708; border-bottom: 1px solid #2A2A2C; }
+body.site-functional main { position: relative; z-index: 1; }
+body.site-functional .wrap { max-width: 1120px; margin: 0 auto; padding: 44px 28px 64px; }
+body.site-functional .topbar,
+body.site-functional main .footer,
+body.site-functional > .footer:not(.footer--v5) { display: none !important; }
+
+/* hero / 标题 */
+body.site-functional .hero {
+  background: transparent !important;
+  color: #F2EFE6 !important;
+  border-bottom: 1px solid #2A2A2C;
+  margin-bottom: 26px;
+  padding: 22px 0 20px !important;
+}
+body.site-functional .hero h1,
+body.site-functional .hero h2,
+body.site-functional .hero p,
+body.site-functional .hero .lead { color: #F2EFE6 !important; }
+body.site-functional .hero .lead { color: #B9B4AA !important; }
+body.site-functional .hero .eyebrow { color: #C8FF3D !important; }
+body.site-functional h1,
+body.site-functional h2 { color: #F2EFE6 !important; }
+
+/* 卡片 */
+body.site-functional .card,
+body.site-functional .sku-card,
+body.site-functional .contact-card,
+body.site-functional .license-plan,
+body.site-functional .order-card,
+body.site-functional .notice,
+body.site-functional .panel,
+body.site-functional .box,
+body.site-functional .dl {
+  background: #101012 !important;
+  border-color: #2A2A2C !important;
+  color: #F2EFE6 !important;
+  box-shadow: none !important;
+}
+body.site-functional .card h2,
+body.site-functional .card h3,
+body.site-functional .card b { color: #F2EFE6; }
+body.site-functional .card p,
+body.site-functional .card li,
+body.site-functional .card dd,
+body.site-functional .hint,
+body.site-functional .note { color: #B9B4AA !important; }
+body.site-functional .kv dt,
+body.site-functional .eyebrow { color: #8A857A !important; }
+
+/* badge / 状态 */
+body.site-functional .badge,
+body.site-functional .plan-stamp {
+  background: #151517 !important;
+  border-color: #2A2A2C !important;
+  color: #B9B4AA !important;
+}
+body.site-functional .badge.free { color: #8A857A !important; }
+body.site-functional .badge.ok,
+body.site-functional .badge.paid { color: #C8FF3D !important; }
+
+/* 按钮 */
+body.site-functional .btn {
+  background: #F2EFE6 !important;
+  border-color: #F2EFE6 !important;
+  color: #070708 !important;
+  box-shadow: none !important;
+}
+body.site-functional .btn:hover { background: #fff !important; }
+body.site-functional .btn.ghost {
+  background: transparent !important;
+  color: #F2EFE6 !important;
+  border-color: #3A3A3C !important;
+}
+body.site-functional .btn.ghost:hover { border-color: #C8FF3D !important; color: #C8FF3D !important; }
+body.site-functional .btn.seal,
+body.site-functional .btn.buy,
+body.site-functional .btn.primary {
+  background: #C8FF3D !important;
+  border-color: #C8FF3D !important;
+  color: #070708 !important;
+}
+
+/* 表单 */
+body.site-functional textarea,
+body.site-functional input[type="text"],
+body.site-functional input[type="email"],
+body.site-functional select {
+  background: #0B0B0C !important;
+  border-color: #2A2A2C !important;
+  color: #F2EFE6 !important;
+}
+body.site-functional textarea::placeholder,
+body.site-functional input::placeholder { color: #6F6B63 !important; }
+body.site-functional .drop,
+body.site-functional .dropzone,
+body.site-functional .rp-drop {
+  background: #0B0B0C !important;
+  border-color: #3A3A3C !important;
+  color: #B9B4AA !important;
+}
+body.site-functional .drop b,
+body.site-functional .drop strong { color: #F2EFE6; }
+
+/* 价格 / 二维码 */
+body.site-functional .license-price b,
+body.site-functional .sku-price b,
+body.site-functional .price b { color: #C8FF3D !important; }
+body.site-functional .sku-card.selected {
+  border-color: #C8FF3D !important;
+  box-shadow: 0 0 0 1px #C8FF3D inset !important;
+}
+body.site-functional .qr-box { background: #F2EFE6 !important; border-color: #2A2A2C !important; }
+body.site-functional .plan-top .plan-kicker { color: #C8FF3D !important; }
+
+/* 表格 / FAQ */
+body.site-functional table,
+body.site-functional .plist,
+body.site-functional .ptable { border-color: #2A2A2C !important; }
+body.site-functional th { color: #8A857A !important; }
+body.site-functional td { color: #D9D4C9 !important; border-color: #2A2A2C !important; }
+body.site-functional .faq details { border-color: #2A2A2C !important; }
+body.site-functional .faq summary { color: #F2EFE6 !important; }
+body.site-functional .faq p { color: #B9B4AA !important; }
+
+/* 下载页 */
+body.site-functional .dl .os,
+body.site-functional .dl .size { color: #8A857A !important; }
+body.site-functional .dl .file { color: #F2EFE6 !important; }
+body.site-functional .chip { background: #101012 !important; border-color: #2A2A2C !important; color: #B9B4AA !important; }
+body.site-functional .spec,
+body.site-functional .spec th,
+body.site-functional .spec td { border-color: #2A2A2C !important; color: #B9B4AA !important; }
+body.site-functional .spec th { color: #8A857A !important; }
+body.site-functional .muted { color: #8A857A !important; }
+
+/* 还原 / 演示页的浅色覆盖 */
+body.site-functional--restore .wrap { background: transparent !important; }
+body.site-functional--restore .notice {
+  background: #101012 !important;
+  border-color: #2A2A2C !important;
+  border-left-color: #C8FF3D !important;
+}
+body.site-functional--restore .notice-text { color: #B9B4AA !important; }
+body.site-functional--demo .hero { background: #070708 !important; border-bottom: 1px solid #2A2A2C; }
+body.site-functional--demo .hero h1,
+body.site-functional--demo .hero h2,
+body.site-functional--demo .hero p { color: #F2EFE6 !important; }
+body.site-functional--demo .hero em,
+body.site-functional--demo .hero .accent { color: #C8FF3D !important; }
+body.site-functional--demo .sitebar,
+body.site-functional--demo .demo-strip { background: #070708 !important; border-color: #2A2A2C !important; }
+
+body.site-functional ::selection { background: #C8FF3D; color: #070708; }
+
+@media (max-width: 900px) {
+  body.site-functional .wrap { padding: 28px 18px 48px; }
+}
+
+
+/* 还原页侧栏 / 面板 */
+body.site-functional--restore .side-card,
+body.site-functional--restore .panel,
+body.site-functional--restore .file-card,
+body.site-functional--restore .preview-box,
+body.site-functional--restore .cmp-pane,
+body.site-functional--restore .warn-box {
+  background: #101012 !important;
+  border-color: #2A2A2C !important;
+  color: #F2EFE6 !important;
+}
+body.site-functional--restore .side-title,
+body.site-functional--restore .side-steps,
+body.site-functional--restore .side-note,
+body.site-functional--restore .panel-hint,
+body.site-functional--restore .cmp-note,
+body.site-functional--restore .out-note { color: #B9B4AA !important; }
+body.site-functional--restore .side-card.warn {
+  border-color: #5A4A20 !important;
+  background: #17140B !important;
+}
+body.site-functional--restore .warn-box {
+  background: #17140B !important;
+  border-color: #5A4A20 !important;
+  color: #C9B77A !important;
+}
+
+/* AI 工作流演示：纸面文档保持浅色，外围卡片深色 */
+body.site-functional--demo .doc,
+body.site-functional--demo .root-node,
+body.site-functional--demo .chat-card,
+body.site-functional--demo .seal-box,
+body.site-functional--demo .export-card,
+body.site-functional--demo .chat-card.success,
+body.site-functional--demo .chat-card.fail {
+  background: #101012 !important;
+  border-color: #2A2A2C !important;
+  color: #F2EFE6 !important;
+}
+body.site-functional--demo .chat-head,
+body.site-functional--demo .root-label { color: #B9B4AA !important; }
+body.site-functional--demo .doc .paper,
+body.site-functional--demo .paper {
+  background: #FBF7EC !important;
+  color: #1A1714 !important;
+}
+body.site-functional--demo .doc .paper h3,
+body.site-functional--demo .paper b { color: #1A1714 !important; }
+body.site-functional--demo .doc .note,
+body.site-functional--demo .paper .note { color: #574F44 !important; }
+body.site-functional--demo .chat-card p,
+body.site-functional--demo .chat-card small,
+body.site-functional--demo .chat-card .agent-id b { color: #B9B4AA !important; }
+body.site-functional--demo .chat-status.ok { color: #C8FF3D !important; border-color: #3E4A1A !important; }
+body.site-functional--demo .chat-status.bad { color: #FF8A76 !important; border-color: #5A2A22 !important; }
+
+
+/* 提示 / 加载 / 错误框 */
+body.site-functional .loading,
+body.site-functional .msg,
+body.site-functional .qr-placeholder,
+body.site-functional .order-panel,
+body.site-functional .shop-panel {
+  background: #101012 !important;
+  border-color: #2A2A2C !important;
+  color: #B9B4AA !important;
+}
+body.site-functional .msg.error,
+body.site-functional .error,
+body.site-functional .hint.error { color: #FF8A76 !important; }
+body.site-functional .fallback,
+body.site-functional .no-commercial {
+  background: #101012 !important;
+  border-color: #2A2A2C !important;
+}
+
+
+/* V5 页脚大色带在深色功能页保持深色，避免纸色断层 */
+body.site-functional .footer-band {
+  background: #070708 !important;
+  border-color: #2A2A2C !important;
+}
+body.site-functional .footer-band__big { color: #F2EFE6 !important; }
+body.site-functional .footer-band__big--lime { color: #C8FF3D !important; }
+body.site-functional .footer-band__zh { color: #8A857A !important; }
+
+/* ── 本地补丁 2026-11-30：功能页页脚本体背景 ─────────────────────────────
+   原因：functional/site.css 的 .footer 纸色 (#F2EFE6) 在功能页加载顺序里
+         覆盖了 V5 深色页脚，导致页脚链接区/备案行整块米色，且 .footer-band
+         只占容器宽（右侧露出米色）。site-functional.css 原本只深色化了
+         .footer-band，未处理 .footer 本体。
+   原则：仅作用于 body.site-functional（6 个功能页 + demo），内容页 body.v5 不受影响。
+   恢复：删除本段即可回到候选包原样。 ───────────────────────────────────── */
+body.site-functional .footer {
+  background: #070708 !important;
+  color: #F2EFE6 !important;
+  border-top-color: #2A2A2C !important;
+}
+body.site-functional .footer .footer__tag,
+body.site-functional .footer .footer__col h4 { color: #8A857A !important; }
+body.site-functional .footer .footer__col a { color: #B9B4AA !important; }
+body.site-functional .footer .footer__col a:hover { color: #F2EFE6 !important; }body.site-functional .steps-row .step { background: #101012 !important; }
+body.site-functional .rp-steps { background: #101012 !important; }
+
+/* 同上补丁：旧 functional 剪影里的纸色半透明底
+   - /pricing .steps-row .step = rgba(255,255,255,.42) → 深色页面上呈灰块
+   - /restore .rp-steps        = rgba(250,246,236,.45) → 深色页面上呈灰条
+   两处文字色已由候选包设成深色方案（lime/灰），仅背景未覆盖。 */
