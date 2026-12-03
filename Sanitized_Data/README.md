@@ -1,9 +1,9 @@
-﻿# 数据隐站 · Sanitized_Data
+# 数据隐站 · Sanitized_Data
 
 > 把敏感抹掉，让文件放行。
 
-> 当前版本 **v1.2.2**（2026-10-24）· Windows 桌面安装包 / 绿色版 / 源码运行 ·
-> 优先看：[安装与卸载指南](docs/install-guide.md) · [v1.2.2 发布说明](docs/release-notes-v1.2.2.md) · [发布与推送指南](docs/release-guide.md)
+> 当前版本 **v1.5.6**（2026-12-04）· Windows 桌面安装包 / 绿色版 / 源码运行 · V5 深色前端
+> 优先看：[安装与卸载指南](docs/install-guide.md) · [v1.5.6 发布说明](docs/release-notes-v1.5.6.md) · [发布与推送指南](docs/release-guide.md)
 
 律师、医生、财务要把文件喂给豆包 / Kimi / WorkBuddy，但文件里有当事人姓名、身份证号、病历号、客户账号。
 **数据隐站**在本机把这些内容换掉或涂黑，只把处理过的版本交出去。

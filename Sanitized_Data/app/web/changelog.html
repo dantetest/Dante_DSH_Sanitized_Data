@@ -8,17 +8,17 @@
 <link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
 <title>更新日志 · 数据隐站</title>
-<meta name="description" content="数据隐站版本更新日志：v1.5.5 当前版本，Windows 与 macOS 双平台、16 个 MCP 工具、双出口、正射 TIF 与照片元数据处理。">
+<meta name="description" content="数据隐站版本更新日志：v1.5.6 当前版本，Windows 与 macOS 双平台、16 个 MCP 工具、双出口、正射 TIF 与照片元数据处理。">
 <link rel="canonical" href="https://sd.blctek.com/changelog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数据隐站">
 <meta property="og:title" content="更新日志 · 数据隐站">
-<meta property="og:description" content="数据隐站版本更新日志：v1.5.5 当前版本，Windows 与 macOS 双平台、16 个 MCP 工具、双出口、正射 TIF 与照片元数据处理。">
+<meta property="og:description" content="数据隐站版本更新日志：v1.5.6 当前版本，Windows 与 macOS 双平台、16 个 MCP 工具、双出口、正射 TIF 与照片元数据处理。">
 <meta property="og:url" content="https://sd.blctek.com/changelog">
 <meta property="og:image" content="https://sd.blctek.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="更新日志 · 数据隐站">
-<meta name="twitter:description" content="数据隐站版本更新日志：v1.5.5 当前版本，Windows 与 macOS 双平台、16 个 MCP 工具、双出口、正射 TIF 与照片元数据处理。">
+<meta name="twitter:description" content="数据隐站版本更新日志：v1.5.6 当前版本，Windows 与 macOS 双平台、16 个 MCP 工具、双出口、正射 TIF 与照片元数据处理。">
 <meta name="twitter:image" content="https://sd.blctek.com/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css">
@@ -67,9 +67,9 @@
   <div class="shell page-hero__in">
     <p class="page-hero__k mono">CHANGELOG / 版本记录</p>
     <h1 class="page-hero__title">更新日志。</h1>
-    <p class="page-hero__lead">只记录对外可见的版本变化。历史版本以安装包内 release notes 为准；本页对应当前版本 v1.5.5（2026-11-14）。</p>
+    <p class="page-hero__lead">只记录对外可见的版本变化。历史版本以安装包内 release notes 为准；本页对应当前版本 v1.5.6（2026-12-04）。</p>
     <div class="page-hero__strip">
-      <div class="page-hero__cell"><div class="k mono">当前版本</div><div class="v">v1.5.5 · 2026-11-14</div></div>
+      <div class="page-hero__cell"><div class="k mono">当前版本</div><div class="v">v1.5.6 · 2026-12-04</div></div>
       <div class="page-hero__cell"><div class="k mono">平台</div><div class="v">Windows 10 / 11 · macOS 11+</div></div>
       <div class="page-hero__cell"><div class="k mono">MCP 工具</div><div class="v"><em>16</em>个 · 本机 stdio</div></div>
       <div class="page-hero__cell"><div class="k mono">记录范围</div><div class="v">对外可见的版本变化</div></div>
@@ -82,7 +82,7 @@
   <a class="link-arrow" href="#history">历史版本 →</a>
   <a class="link-arrow" href="/faq">常见问题 →</a>
   <a class="link-arrow" href="/docs">使用文档 →</a>
-  <span class="mono">05 RELEASES · 2026-11</span>
+  <span class="mono">06 RELEASES · 2026-12</span>
 </div></div>
 
 <section class="psec psec--light" id="current">
@@ -91,33 +91,33 @@
       <span class="psec__idx">01</span>
       <div>
         <h2 class="psec__title">当前版本。</h2>
-        <p class="psec__sub">v1.5.5 的对外变化：授权机器码 v2、旧授权继续兼容、离线换机重绑。</p>
+        <p class="psec__sub">v1.5.6 的对外变化：V5 深色前端全站 + 新工作台界面；功能、引擎与授权行为不变。</p>
       </div>
-      <div class="psec__meta">v1.5.5<br>2026-11-14 · CURRENT</div>
+      <div class="psec__meta">v1.5.6<br>2026-12-04 · CURRENT</div>
     </div>
     <div class="plist">
       <div class="plist__row">
         <span class="plist__no">01</span>
-        <span class="plist__t">授权机器码 v2</span>
-        <p class="plist__d">改用 SMBIOS UUID / 主板序列号 / CPU 型号（macOS 用 IOPlatformUUID 与硬件序列号），不再依赖 MachineGuid 与 C 盘卷序列号；重装系统或重建虚拟机后，不会再因机器码变化报 license_machine_mismatch。</p>
-        <span class="plist__m">授权<br>机器码 v2</span>
+        <span class="plist__t">V5 深色前端全站</span>
+        <p class="plist__d">官网 27 个页面与工作台统一换成 V5 深色设计：信息层级更清楚、对照台/交付页更聚焦；纯前端改版，文件处理、脱敏规则与导出结果完全不变。</p>
+        <span class="plist__m">V5<br>全新界面</span>
       </div>
       <div class="plist__row">
         <span class="plist__no">02</span>
-        <span class="plist__t">旧授权继续兼容</span>
-        <p class="plist__d">校验时同时识别 v2 与 v1 机器码；已激活用户升级后无需重新激活。</p>
-        <span class="plist__m">兼容<br>免重复激活</span>
+        <span class="plist__t">新工作台界面</span>
+        <p class="plist__d">投放、识别、对照、交付四步流程与操作不变，界面按 V5 重新设计；Windows 支持应用内一键更新（绿色版自替换），macOS 下载 DMG 手动覆盖安装。</p>
+        <span class="plist__m">工作台<br>V5</span>
       </div>
       <div class="plist__row">
         <span class="plist__no">03</span>
-        <span class="plist__t">离线换机 / 重绑</span>
-        <p class="plist__d">换机、重装系统的用户可用 deploy/license_transfer.py 在本地重签授权，全程不联网。</p>
-        <span class="plist__m">离线<br>换机重绑</span>
+        <span class="plist__t">升级与兼容</span>
+        <p class="plist__d">仍使用同一数据目录：审计、映射、成品与授权文件继续兼容；1.5.5 用户可直接升级，升级前建议备份 data 目录。</p>
+        <span class="plist__m">同目录<br>直接升级</span>
       </div>
     </div>
     <div class="kv">
-      <div class="kv__row"><span class="kv__k">版本号</span><div class="kv__v"><b>v1.5.5</b></div></div>
-      <div class="kv__row"><span class="kv__k">发布日期</span><div class="kv__v">2026-11-14</div></div>
+      <div class="kv__row"><span class="kv__k">版本号</span><div class="kv__v"><b>v1.5.6</b></div></div>
+      <div class="kv__row"><span class="kv__k">发布日期</span><div class="kv__v">2026-12-04</div></div>
       <div class="kv__row"><span class="kv__k">支持平台</span><div class="kv__v">Windows 10 / 11 · macOS 11+</div></div>
       <div class="kv__row"><span class="kv__k">MCP 工具</span><div class="kv__v">16 个 · 本机 stdio</div></div>
       <div class="kv__row"><span class="kv__k">授权机器码</span><div class="kv__v">v2；校验同时识别 v1，老授权不受影响</div></div>
@@ -131,13 +131,18 @@
       <span class="psec__idx">02</span>
       <div>
         <h2 class="psec__title">历史版本。</h2>
-        <p class="psec__sub">从 v1.5.2 到 v1.5.4，以及 2026-10 及更早的变更摘要。</p>
+        <p class="psec__sub">从 v1.5.2 到 v1.5.5，以及 2026-10 及更早的变更摘要。</p>
       </div>
-      <div class="psec__meta">04 ROWS<br>历史版本</div>
+      <div class="psec__meta">05 ROWS<br>历史版本</div>
     </div>
     <table class="ptable">
       <thead><tr><th>版本</th><th>日期</th><th>对外变化</th></tr></thead>
       <tbody>
+        <tr>
+          <td>v1.5.5</td>
+          <td data-th="日期" style="white-space:nowrap">2026-11-14</td>
+          <td data-th="对外变化">授权机器码 v2（SMBIOS UUID / 主板序列号 / CPU 型号，重装或重建虚拟机不再误报错）；旧授权继续兼容；离线换机 / 重绑（deploy/license_transfer.py，全程不联网）。</td>
+        </tr>
         <tr>
           <td>v1.5.4</td>
           <td data-th="日期" style="white-space:nowrap">2026-11-13</td>
@@ -177,14 +182,14 @@
       <div class="kv__row"><span class="kv__k">记录范围</span><div class="kv__v">只记录对外可见的版本变化；内部构建与未发布变更不在本页。</div></div>
       <div class="kv__row"><span class="kv__k">历史版本</span><div class="kv__v">以安装包内 release notes 为准；本页只做摘要。</div></div>
       <div class="kv__row"><span class="kv__k">更新内容</span><div class="kv__v">更新可能包含功能变更、修复或安全补丁，具体以对应版本的安装包说明为准。</div></div>
-      <div class="kv__row"><span class="kv__k">适用版本</span><div class="kv__v">本页对应 v1.5.5（2026-11-14）；当前版本以下载页与安装包为准。</div></div>
+      <div class="kv__row"><span class="kv__k">适用版本</span><div class="kv__v">本页对应 v1.5.6（2026-12-04）；当前版本以下载页与安装包为准。</div></div>
     </div>
     <div class="page-actions" style="border-bottom:0;padding-top:34px;">
       <a class="btn btn--signal" href="/download">下载最新版</a>
       <a class="link-arrow" href="/docs">使用文档 →</a>
       <a class="link-arrow" href="/support-matrix">支持矩阵 →</a>
       <a class="link-arrow" href="/faq">常见问题 →</a>
-      <span class="mono">v1.5.5 · 2026-11-14</span>
+      <span class="mono">v1.5.6 · 2026-12-04</span>
     </div>
   </div>
 </section>
@@ -193,7 +198,7 @@
   <div class="shell page-cta__in">
     <div>
       <p class="page-cta__t">先更新，再处理。</p>
-      <p class="page-cta__s">当前版本 v1.5.5；历史版本以安装包内 release notes 为准。</p>
+      <p class="page-cta__s">当前版本 v1.5.6；历史版本以安装包内 release notes 为准。</p>
     </div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <a class="btn btn--signal btn--lg" href="/download">下载最新版 <span aria-hidden="true">→</span></a>
@@ -219,7 +224,7 @@
           <rect x="7" y="18" width="9" height="3" rx="1.5" fill="#F2EFE6" opacity=".55"/>
           <circle cx="24" cy="23.5" r="2.9" fill="#C8FF3D"/>
         </svg>
-        <p class="footer__tag">文件在本机处理，名字不出这台机器。<br>Windows / macOS 文件脱敏软件，v1.5.5。</p>
+        <p class="footer__tag">文件在本机处理，名字不出这台机器。<br>Windows / macOS 文件脱敏软件，v1.5.6。</p>
         <a class="btn btn--ghost btn--sm" href="/download">获取桌面版</a>
       </div>
       <div class="footer__col"><h4 class="mono">产品</h4><a href="/#pipeline">处理链路</a><a href="/#exits">两个出口</a><a href="/#formats">支持格式</a><a href="/pricing">价格</a></div>
@@ -236,9 +241,9 @@
       <a href="/cases">案例</a>
     </div>
     <div class="footer__bottom mono">
-      <span>SANITIZED_DATA v1.5.5 · 四川步络骞科技有限公司</span>
+      <span>SANITIZED_DATA v1.5.6 · 四川步络骞科技有限公司</span>
       <span>蜀ICP备19033433号 · 川B2-20261782 · contact@blctek.com</span>
-      <span>最后更新 2026-11-30</span>
+      <span>最后更新 2026-12-04</span>
     </div>
   </div>
 </footer>
