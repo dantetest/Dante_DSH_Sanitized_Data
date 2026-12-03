@@ -451,3 +451,22 @@ arm64 包一次构建成功（127.8 MB DMG），但当时同样存在「0 个解
 
 > 发布：Gitea Release v1.2.2 与 GitHub Release v1.2.2 均已上传；CKA 运维执行
 > `deploy/publish_update.py --tag v1.2.2` 后 `/download` 才显示本版。
+
+### 8.5 v1.5.6 正式版构建（2026-12-04，V5 深色前端）
+
+> 目标：把 2026-11-30 的 V5 重建内容补正式版本号 1.5.6，发布可被更新器识别的安装包。
+> Windows：PyInstaller 6.22.3 + Inno Setup 7；绿色版 ZIP 1366 条目、_backup_ 0 条目、download.html 已剥离。
+> 包内自检（独立端口/数据目录）：ersion=1.5.6、uild=20261204-v156、OCR=True、扫描器 arcode,visual_targets,sign_targets、keyring_ok=true、/app 含 5wb。
+> macOS：GitHub Actions run 47157628654（macos-15 / macos-15-intel）双架构 success，CI 内 DMG 挂载→启动→health 冒烟。
+> 回归门禁：pp/tests/run_all.py 47/47 套件全绿（366.76s）。
+> 更新链路实测：旧 1.5.5 客户端检查更新 → 下载绿色版 → 自替换 → 重启，/api/health 变为 1.5.6 / /app v5wb=True。
+
+| 文件 | 大小 | SHA-256 |
+|---|---|---|
+| Sanitized_Data_Setup_1.5.6_x64.exe | 223,178,868 B（212.8 MiB） | 3528D21A949163DDBE70BE7581E7F79F3786C67BCF49859E10F959A2D957C597 |
+| Sanitized_Data-1.5.6-win64-portable.zip | 275,070,856 B（262.3 MiB） | 58F24E175D38131ED73BF7EF5CF5574065FFA016B84F5F7107E1A7713D17C617 |
+| Sanitized_Data-1.5.6-arm64.dmg | 282,692,382 B（269.6 MiB） | 6CD3558D7CC0C2B4492FF2B36643FADD268715A542562777A04A825498F174E5 |
+| Sanitized_Data-1.5.6-x64.dmg | 269,046,656 B（256.6 MiB） | F78C485D9981025859121ACC126B21C396A5AEBD473E24E2FC6FF230CAA18A94 |
+
+> 发布：OpenList /updates 已上传 4 个安装包 + latest.json（旧清单备份 latest.20261204-003559.json）；Gitea Release v1.5.6。
+

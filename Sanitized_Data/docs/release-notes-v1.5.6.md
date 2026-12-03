@@ -15,10 +15,10 @@
 
 | 文件 | 大小（字节） | SHA-256 |
 |---|---:|---|
-| `Sanitized_Data_Setup_1.5.6_x64.exe` | {{EXE_SIZE}} | `{{EXE_SHA256}}` |
-| `Sanitized_Data-1.5.6-win64-portable.zip` | {{ZIP_SIZE}} | `{{ZIP_SHA256}}` |
-| `Sanitized_Data-1.5.6-arm64.dmg` | {{ARM_SIZE}} | `{{ARM_SHA256}}` |
-| `Sanitized_Data-1.5.6-x64.dmg` | {{X64_SIZE}} | `{{X64_SHA256}}` |
+| `Sanitized_Data_Setup_1.5.6_x64.exe` | 223,178,868 | `3528d21a949163ddbe70be7581e7f79f3786c67bcf49859e10f959a2d957c597` |
+| `Sanitized_Data-1.5.6-win64-portable.zip` | 275,070,856 | `58f24e175d38131ed73bf7ef5cf5574065ffa016b84f5f7107e1a7713d17c617` |
+| `Sanitized_Data-1.5.6-arm64.dmg` | 282,692,382 | `6cd3558d7cc0c2b4492ff2b36643fadd268715a542562777a04a825498f174e5` |
+| `Sanitized_Data-1.5.6-x64.dmg` | 269,046,656 | `f78c485d9981025859121acc126b21c396a5aebd473e24e2fc6ff230caa18a94` |
 
 > 体积与 SHA-256 以本表为准；安装包未做代码签名，SmartScreen 可能提示「未知发布者」，请先核对 SHA-256。
 
@@ -31,10 +31,12 @@
 
 ## 4. 验证记录
 
-- Windows 构建：`desktop/build_win.ps1`（PyInstaller 6.22.3 + Inno Setup 7），包内自检 `version=1.5.6 / ocr=true / keyring_ok=true / /app 含 v5wb`。
-- macOS：GitHub Actions 双架构构建（macos-15 / macos-15-intel），CI 内挂载 DMG 冒烟（`/api/health` + `/app` v5wb）。
-- 回归门禁：`python -X utf8 app/tests/run_all.py` → **47/47 套件全部通过**（与 1.5.5 V5 重建相同基线）。
-- 更新链路：已在旧 1.5.5 客户端验证 `/api/update/check` 能识别 1.5.6（`available=true`），Windows 自动更新走绿色版自替换。
+- Windows 构建：`desktop/build_win.ps1`（PyInstaller 6.22.3 + Inno Setup 7），绿色版 ZIP 1366 条目 / `_backup_` 0 条目 / `download.html` 已剥离；
+  实跑包内 `Sanitized_Data.exe`（独立端口/数据目录）：`version=1.5.6 build=20261204-v156 ocr=true scanners=barcode,visual_targets,sign_targets keyring_ok=true`，`/app` 含 `v5wb`（V5 工作台）。
+- macOS：GitHub Actions 双架构构建（macos-15 / macos-15-intel，run 47157628654，两个 job 均 success），CI 内挂载 DMG 冒烟（`/api/health` + `/app` v5wb）；产物 SHA-256 与 CI 清单一致。
+- 回归门禁：`python -X utf8 app/tests/run_all.py` → **47/47 套件全部通过（366.76s）**。
+- 更新链路：旧 1.5.5 客户端 `/api/update/check` 已能识别 1.5.6（`available=true`，Windows 选择 `windows_portable` 自动更新）；Windows 更新为绿色版自替换，macOS 仅提示手动下载 DMG。
+- 发布源：离线包 + `latest.json` 已发布到 OpenList `/updates`，公网 `https://sd.blctek.com/updates/` 与 `https://cka.blctek.com:8443/updates/` 内容一致。
 
 ## 5. 已知限制（与 1.5.5 相同）
 
