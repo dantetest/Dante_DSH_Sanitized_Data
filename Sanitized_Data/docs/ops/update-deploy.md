@@ -6,6 +6,12 @@
 > 版本号什么时候提、哪些改动不发版，见 [release-guide.md](../release-guide.md) 第 0 节；
 > 本文只讲「决定发版之后」怎么把资产铺到服务器。
 
+> **2026-12-04 起的新路径（推荐）**：公网 `sd.blctek.com/updates/*` 与
+> `cka.blctek.com:8443/updates/*` 实测均来自 **OpenList**（`https://sdupdate.blctek.com:9443` 的 `/updates`）。
+> 离线包 + `latest.json` 直接用 **`deploy/upload_update_openlist.py`** 上传并原子切换，
+> 见 [upload-update-openlist.md](upload-update-openlist.md)；本文下面的 CKA `data/updates` +
+> `publish_update.py` 流程保留作为旧链路/备用。
+
 ## 1. 架构
 
 ```text
