@@ -667,6 +667,8 @@ class Handler(BaseHTTPRequestHandler):
         "what-is/ai-on-renamed/": "what_is_ai_on_renamed.html",
         "what-is/file-upload": "what_is_file_upload.html",
         "what-is/file-upload/": "what_is_file_upload.html",
+        "local-document-desensitization": "local_document_desensitization.html",
+        "local-document-desensitization/": "local_document_desensitization.html",
         "for/lawyers": "for_lawyers.html",
         "for/lawyers/": "for_lawyers.html",
         "for/medical": "for_medical.html",

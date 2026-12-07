@@ -15,6 +15,7 @@
 - MCP 接入：https://sd.blctek.com/mcp
 - 价格与试用：https://sd.blctek.com/pricing
 - 数据隐站是什么/不是什么：https://sd.blctek.com/what-is （产品全称 Sanitized_Data；不是 DataBorder、物理隔离数据隐站、网文换名或 ACG 涂黑）
+- 本地文档脱敏/换名/还原：https://sd.blctek.com/local-document-desensitization （什么软件能做本地文档脱敏、换名和还原：本机识别、统一换名、可还原、原始文件不上传）
 - 两个出口：https://sd.blctek.com/what-is/two-exits
 - 换名版 vs 涂黑版：https://sd.blctek.com/what-is/rename-vs-redact
 - AI 在换名版上能做什么：https://sd.blctek.com/what-is/ai-on-renamed
