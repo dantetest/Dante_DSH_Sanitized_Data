@@ -1,0 +1,176 @@
+/* /demo 可读性修正 · 仅作用于 demo 页
+   问题：纸面文档继承了深色主题的 --ink，真实值/别名变成浅色字，落在米纸底上几乎不可见。
+   方案：纸面固定深墨色；真实值=红褐，换名值=琥珀，涂黑=近黑；对话/映射/摘要同步提高对比度。 */
+
+body.site-functional--demo {
+  --demo-paper: #FAF4E8;
+  --demo-paper-2: #F3E9D8;
+  --demo-ink: #17130F;
+  --demo-ink-2: #4E4638;
+  --demo-red: #7E271D;
+  --demo-red-bg: #F3D6CE;
+  --demo-red-line: #9E3A2C;
+  --demo-amber: #654612;
+  --demo-amber-bg: #EFE0C0;
+  --demo-amber-line: #8B6522;
+  --demo-black: #0B0A08;
+  --demo-chat-ink: #E9E3D7;
+  --demo-chat-muted: #BEB7A9;
+}
+
+/* 纸面：统一深色字，禁止继承深色主题的浅色 ink */
+body.site-functional--demo .doc .paper {
+  background: var(--demo-paper) !important;
+  color: var(--demo-ink) !important;
+  border-color: #D8CBB2 !important;
+}
+body.site-functional--demo .doc .paper h3 {
+  color: var(--demo-ink) !important;
+  font-size: 15px !important;
+  letter-spacing: .18em !important;
+}
+body.site-functional--demo .doc .paper .row,
+body.site-functional--demo .doc .paper .v,
+body.site-functional--demo .doc .paper .v.sub {
+  color: var(--demo-ink) !important;
+  font-size: 13px !important;
+}
+body.site-functional--demo .doc .paper .row .k {
+  color: var(--demo-ink-2) !important;
+  font-size: 11px !important;
+  min-width: 66px !important;
+}
+body.site-functional--demo .doc .paper .note {
+  color: #5D5344 !important;
+  font-size: 10px !important;
+  border-top-color: #D8CBB2 !important;
+}
+
+/* 真实值：红褐字 + 浅红底，明显高于纸面 */
+body.site-functional--demo .doc .paper .hl {
+  color: var(--demo-red) !important;
+  background: var(--demo-red-bg) !important;
+  border-bottom: 1.5px solid var(--demo-red-line) !important;
+  padding: 1px 3px !important;
+  font-weight: 700 !important;
+}
+
+/* 换名值：琥珀字 + 浅琥珀底，和真实值明确区分 */
+body.site-functional--demo .doc .paper .fake {
+  color: var(--demo-amber) !important;
+  background: var(--demo-amber-bg) !important;
+  border-bottom: 1.5px solid var(--demo-amber-line) !important;
+  padding: 1px 3px !important;
+  font-weight: 700 !important;
+}
+
+/* 涂黑：近黑条，保留"不可读"的语义 */
+body.site-functional--demo .doc .paper .black {
+  background: var(--demo-black) !important;
+  height: 11px !important;
+}
+body.site-functional--demo .doc .paper .stamp-sm {
+  color: var(--demo-red) !important;
+  border-color: var(--demo-red-line) !important;
+  font-size: 9px !important;
+}
+body.site-functional--demo .doc .ph {
+  background: #0B0B0C !important;
+  color: #C9C3B7 !important;
+  border-color: #34322E !important;
+  font-size: 10px !important;
+}
+
+/* 顶部标签：真实值/换名/涂黑分别可辨 */
+body.site-functional--demo .doc .ph .tag { color: #D8D2C6 !important; }
+body.site-functional--demo .doc .ph .tag.gold { color: #E6C77A !important; }
+body.site-functional--demo .doc .ph .tag.red { color: #FF9A87 !important; }
+
+/* 图例：三色对应三种状态 */
+body.site-functional--demo .demo-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  background: #101012;
+  border: 1px solid #2A2A2C;
+  border-radius: 3px;
+  color: var(--demo-chat-ink);
+  font-size: 11px;
+}
+body.site-functional--demo .demo-legend .lg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+body.site-functional--demo .demo-legend .sw {
+  width: 22px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 1px;
+}
+body.site-functional--demo .demo-legend .sw.real { background: var(--demo-red-bg); border-bottom: 1.5px solid var(--demo-red-line); }
+body.site-functional--demo .demo-legend .sw.alias { background: var(--demo-amber-bg); border-bottom: 1.5px solid var(--demo-amber-line); }
+body.site-functional--demo .demo-legend .sw.black { background: var(--demo-black); border: 1px solid #4A4740; }
+body.site-functional--demo .demo-legend .lg-note { color: var(--demo-chat-muted); margin-left: auto; font-size: 10px; }
+
+/* 对话：正文提亮，避免 11px 灰字在深色底上发虚 */
+body.site-functional--demo .chat-card .thread,
+body.site-functional--demo .chat-card .thread p,
+body.site-functional--demo .chat-card .thread li {
+  color: var(--demo-chat-ink) !important;
+  font-size: 12px !important;
+  line-height: 1.75 !important;
+}
+body.site-functional--demo .chat-card .thread b { color: #FFFFFF !important; }
+body.site-functional--demo .chat-card .agent-result { color: #FFFFFF !important; font-size: 12px !important; }
+body.site-functional--demo .chat-card .risk .n { color: #C9C3B7 !important; font-size: 9.5px !important; }
+body.site-functional--demo .chat-card .risk .t { color: var(--demo-chat-ink) !important; font-size: 12px !important; }
+body.site-functional--demo .chat-card .risk b { color: #FFFFFF !important; }
+body.site-functional--demo .chat-card .msg-meta { color: var(--demo-chat-muted) !important; font-size: 9px !important; }
+body.site-functional--demo .chat-card .composer { color: var(--demo-chat-muted) !important; font-size: 10px !important; }
+body.site-functional--demo .chat-card .composer-text { color: var(--demo-chat-muted) !important; }
+
+/* 映射/摘要/FAQ：提高小字对比度 */
+body.site-functional--demo .mapping { background: #101012 !important; border-color: #2A2A2C !important; }
+body.site-functional--demo .mapping .label { color: #FF9A87 !important; font-size: 10px !important; }
+body.site-functional--demo .mapping .pair { border-color: #34322E !important; }
+body.site-functional--demo .mapping .pair b,
+body.site-functional--demo .mapping .pair span { color: var(--demo-chat-ink) !important; font-size: 11px !important; }
+body.site-functional--demo .mapping .local-note { color: var(--demo-chat-muted) !important; font-size: 11px !important; }
+body.site-functional--demo .summary dl { font-size: 12px !important; }
+body.site-functional--demo .summary dt { color: #BDB6A9 !important; font-size: 10px !important; }
+body.site-functional--demo .summary dd { color: var(--demo-chat-ink) !important; }
+body.site-functional--demo .summary p { color: var(--demo-chat-ink) !important; }
+body.site-functional--demo .faq summary { color: var(--demo-chat-ink) !important; font-size: 13px !important; }
+
+@media (max-width: 720px) {
+  body.site-functional--demo .demo-legend { gap: 10px; }
+  body.site-functional--demo .demo-legend .lg-note { width: 100%; margin-left: 0; }
+}
+
+/* Agent 回答气泡是浅纸底，必须用深墨字；否则浅字落在浅底上仍不可读 */
+body.site-functional--demo .msg.assistant .bubble {
+  background: #F7EFE0 !important;
+  border-color: #D8CBB2 !important;
+  color: var(--demo-ink) !important;
+}
+body.site-functional--demo .msg.assistant .bubble p,
+body.site-functional--demo .msg.assistant .bubble li,
+body.site-functional--demo .msg.assistant .bubble .agent-result,
+body.site-functional--demo .msg.assistant .bubble .risk .t,
+body.site-functional--demo .msg.assistant .bubble .restore-line {
+  color: var(--demo-ink) !important;
+}
+body.site-functional--demo .msg.assistant .bubble b { color: #0B0A08 !important; }
+body.site-functional--demo .msg.assistant .bubble .risk .n { color: var(--demo-red) !important; font-size: 10px !important; }
+body.site-functional--demo .msg.assistant .bubble .restore-line { color: #3F5600 !important; font-size: 10px !important; }
+body.site-functional--demo .msg.assistant .bubble .msg-meta { color: #5D5344 !important; }
+body.site-functional--demo .demo-legend { font-size: 12px !important; }
+body.site-functional--demo .demo-legend .lg-note { font-size: 10.5px !important; }
+body.site-functional--demo .demo-legend .sw { width: 24px !important; height: 11px !important; }
+body.site-functional--demo .summary dl { font-size: 12.5px !important; }
+body.site-functional--demo .summary dt { font-size: 10.5px !important; }
