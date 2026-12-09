@@ -76,17 +76,18 @@
       <div class="dl">
         <div class="os">WINDOWS · x64 · 安装包</div>
         <div class="file" id="installerName">Sanitized_Data_Setup_1.5.6_x64.exe</div>
-        <div class="size" id="installerSize">约 174 MB</div>
+        <div class="size" id="installerSize">212.8 MiB</div>
         <div class="act">
-          <a class="btn primary" id="installerLink" href="#" hidden>下载安装包 ↓</a>
+          <!-- 兜底直链：JS 被禁用 / 清单接口失败时仍可下载；发版时同步更新文件名、大小与 href -->
+          <a class="btn primary" id="installerLink" href="/updates/Sanitized_Data_Setup_1.5.6_x64.exe">下载安装包 ↓</a>
         </div>
       </div>
       <div class="dl">
         <div class="os">WINDOWS · x64 · 绿色版</div>
         <div class="file" id="portableName">Sanitized_Data-1.5.6-win64-portable.zip</div>
-        <div class="size" id="portableSize">约 214 MB</div>
+        <div class="size" id="portableSize">262.3 MiB</div>
         <div class="act">
-          <a class="btn primary" id="portableLink" href="#" hidden>下载绿色版 ↓</a>
+          <a class="btn primary" id="portableLink" href="/updates/Sanitized_Data-1.5.6-win64-portable.zip">下载绿色版 ↓</a>
         </div>
       </div>
     </div>
@@ -96,17 +97,17 @@
       <div class="dl" id="macarmCard">
         <div class="os">MACOS · ARM64 · 磁盘映像</div>
         <div class="file" id="macarmName">Sanitized_Data-1.5.6-arm64.dmg</div>
-        <div class="size" id="macarmSize">以服务器返回为准</div>
+        <div class="size" id="macarmSize">269.6 MiB</div>
         <div class="act">
-          <a class="btn primary" id="macarmLink" href="#" hidden style="display:none">下载 arm64 DMG ↓</a>
+          <a class="btn primary" id="macarmLink" href="/updates/Sanitized_Data-1.5.6-arm64.dmg">下载 arm64 DMG ↓</a>
         </div>
       </div>
       <div class="dl" id="macx64Card">
         <div class="os">MACOS · X64 · 磁盘映像</div>
         <div class="file" id="macx64Name">Sanitized_Data-1.5.6-x64.dmg</div>
-        <div class="size" id="macx64Size">以服务器返回为准</div>
+        <div class="size" id="macx64Size">256.6 MiB</div>
         <div class="act">
-          <a class="btn primary" id="macx64Link" href="#" hidden style="display:none">下载 x64 DMG ↓</a>
+          <a class="btn primary" id="macx64Link" href="/updates/Sanitized_Data-1.5.6-x64.dmg">下载 x64 DMG ↓</a>
         </div>
       </div>
     </div>
@@ -123,6 +124,9 @@
     </table>
 
     <p class="muted" id="dlError" hidden></p>
+    <noscript>
+      <p class="muted">检测到浏览器禁用了 JavaScript：上方下载按钮为兜底直链，可直接点击下载（版本/大小以实际文件为准）。</p>
+    </noscript>
     <p class="muted" style="margin-top:18px">macOS 1.5.6 已提供 Apple Silicon（arm64）与 Intel（x64）双架构 DMG；已安装 1.5.3 的 Mac 用户也可使用 Release 中的 macOS 热修复包。其它平台与私有化部署请联系：<a href="mailto:contact@blctek.com">contact@blctek.com</a>。</p>
   </section>
 </main>
@@ -185,12 +189,15 @@
     link.style.display = '';
     return true;
   }
-  // 该架构暂无可下载资产：卡片保留占位，显示「暂不可用」，不影响其它卡片
+  // 清单缺该架构资产时的降级：有兜底直链就保留（静态 href 已指向当前版本文件），
+  // 没有兜底直链才隐藏按钮并显示「暂不可用」。
   function unavailable(prefix) {
+    const link = $(prefix + 'Link');
+    const fallback = link && link.getAttribute('href') && link.getAttribute('href') !== '#';
+    if (fallback) return;
     set(prefix + 'Name', '暂不可用');
     set(prefix + 'Size', '—');
     set(prefix + 'Sha', '—');
-    const link = $(prefix + 'Link');
     if (link) { link.hidden = true; link.style.display = 'none'; }
   }
   fetch('/updates/latest.json', { cache: 'no-store' })
@@ -206,12 +213,11 @@
       if (!okInstaller || !okPortable) throw new Error('配置缺少 Windows 安装包/绿色版');
     })
     .catch((err) => {
+      // 清单不可用时保留兜底直链：按钮已默认可见并指向当前版本文件，不因接口失败而隐藏入口
       const el = $('dlError');
       el.hidden = false;
-      el.textContent = '下载配置暂不可用；请稍后刷新，或联系 contact@blctek.com。';
+      el.textContent = '下载版本信息暂不可用：上方按钮为兜底直链，可直接下载；如文件失效请稍后刷新或联系 contact@blctek.com。';
       set('dlVersion', 'v1.5.6');
-      unavailable('macarm');
-      unavailable('macx64');
     });
 })();
 </script>

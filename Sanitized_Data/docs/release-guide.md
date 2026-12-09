@@ -127,6 +127,8 @@ git push origin refs/tags/vX.Y.Z
 ## 7. 更新用户可访问的下载页
 
 - `app/web/download.html`：版本号、文件名、Release 链接、体积
+- `app/web/download.html` 的**兜底直链**：四个 `<a id="...Link" href="/updates/...">` 与静态体积
+  （JS 被禁用或 `/updates/latest.json` 不可用时，用户仍能直接下载；发版时必须同步更新文件名/大小）
 - 首页/MCP 页底部版本
 - `README` 的“当前版本”“产物”“发布说明”链接
 
