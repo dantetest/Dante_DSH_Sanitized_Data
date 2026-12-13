@@ -80,9 +80,10 @@ FILE_WAIT_SEC = 15.0
 # 后端开关：auto=有 Web 服务就优先 HTTP；local=只用本地 MANAGER；http=强制 HTTP。
 BACKEND_ENV = "YINZHAN_MCP_BACKEND"
 # 没有可用工作台时的统一引导（HTTP 不可用 / 本地回退都会带上）。
-START_HINT = ("本机工作台未运行：请先启动「数据隐站」本地服务"
-              "（start.bat / 桌面图标），启动后再打开工作台深链；"
-              "当前结果仍可直接使用 output / out_path。")
+START_HINT = ("本机工作台未运行：请先安装/启动「数据隐站」客户端。"
+              "下载地址：https://sd.blctek.com/download ；安装后打开客户端，"
+              "在授权页点「开始 3 天全功能试用」，再调用本工具打开工作台。"
+              "已安装时可用 start.bat / 桌面图标启动；当前结果仍可直接使用 output / out_path。")
 
 
 def log(*a):
@@ -1634,11 +1635,14 @@ def tool_open_sanitize_workbench(args: dict) -> dict:
     job_id = str(args.get("job_id") or "").strip() or None
     backend = _resolve_backend()
     if backend.kind != "http":
-        # 没有运行中的 Web 服务时，深链必然 404：明确报错 + 启动引导，不给假链接。
+        # 没有运行中的 Web 服务时，深链必然 404：明确报错 + 下载/授权引导，不给假链接。
         raise ToolError(
-            "本机工作台未运行，无法打开深链。请先启动「数据隐站」"
-            "（start.bat / 桌面图标）后重试。",
+            "本机工作台未运行，无法打开深链。请先安装/启动「数据隐站」客户端："
+            "下载 https://sd.blctek.com/download ；安装后打开客户端，"
+            "在授权页点「开始 3 天全功能试用」，再重试本工具。",
             "no_workbench", workbench_available=False,
+            download_url="https://sd.blctek.com/download",
+            trial_hint="安装并打开数据隐站客户端 → 在授权页点击「开始 3 天全功能试用」",
             workbench_hint=START_HINT, job_id=job_id, backend="local")
     if job_id:
         backend.snapshot(job_id)      # 校验任务存在；不存在直接返回 isError
@@ -1966,7 +1970,9 @@ def _initialize_result(params: dict) -> dict:
 
 
 # 2026-11-05 起取消免费版：所有 MCP 工具都需要 3 天试用或个人版及以上授权。
-_MCP_FREE_TOOLS: set[str] = set()
+# 例外：open_sanitize_workbench 必须始终可用——未授权时它是用户/AI 找到下载地址、
+# 授权页与试用入口的唯一途径；若一并拦截会形成“授权引导死锁”（2026-12-10 平台驳回）。
+_MCP_FREE_TOOLS: set[str] = {"open_sanitize_workbench"}
 
 
 def _require_mcp_entitlement(name: str) -> None:
@@ -1978,8 +1984,14 @@ def _require_mcp_entitlement(name: str) -> None:
     except Exception:
         pass
     raise ToolError(
-        "MCP 需要 3 天全功能试用或个人版及以上授权；请先在授权页开始试用或购买。",
+        "MCP 需要 3 天全功能试用或个人版及以上授权。"
+        "请先安装/打开「数据隐站」客户端，在授权页点「开始 3 天全功能试用」；"
+        "下载地址：https://sd.blctek.com/download 。"
+        "未安装客户端时，也可先调用 open_sanitize_workbench 获取下载与授权引导。",
         "license_required",
+        download_url="https://sd.blctek.com/download",
+        trial_hint="安装并打开数据隐站客户端 → 在授权页点击「开始 3 天全功能试用」",
+        next_step="open_sanitize_workbench",
     )
 
 
@@ -1998,8 +2010,13 @@ def _require_resource_entitlement() -> None:
     except Exception:
         pass
     raise ToolError(
-        "MCP 资源（任务/实体/审计/页面）需要 3 天试用或个人版及以上授权。",
+        "MCP 资源（任务/实体/审计/页面）需要 3 天试用或个人版及以上授权。"
+        "请先安装/打开「数据隐站」客户端，在授权页点「开始 3 天全功能试用」；"
+        "下载地址：https://sd.blctek.com/download 。"
+        "也可先调用 open_sanitize_workbench 获取下载与授权引导。",
         "license_required",
+        download_url="https://sd.blctek.com/download",
+        next_step="open_sanitize_workbench",
     )
 
 
