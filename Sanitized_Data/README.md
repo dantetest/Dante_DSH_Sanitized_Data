@@ -2,8 +2,9 @@
 
 > 把敏感抹掉，让文件放行。
 
-> 当前版本 **v1.5.6**（2026-12-04）· Windows 桌面安装包 / 绿色版 / 源码运行 · V5 深色前端
-> 优先看：[安装与卸载指南](docs/install-guide.md) · [v1.5.6 发布说明](docs/release-notes-v1.5.6.md) · [发布与推送指南](docs/release-guide.md)
+> 当前版本 **v1.5.7**（2026-12-10）· Windows 桌面安装包 / 绿色版 / 源码运行 · V5 深色前端
+> 说明：v1.5.7 为 Windows-only 补丁（授权引导死锁）；macOS 最新仍为 v1.5.6。
+> 优先看：[安装与卸载指南](docs/install-guide.md) · [v1.5.7 发布说明](docs/release-notes-v1.5.7.md) · [发布与推送指南](docs/release-guide.md)
 
 律师、医生、财务要把文件喂给豆包 / Kimi / WorkBuddy，但文件里有当事人姓名、身份证号、病历号、客户账号。
 **数据隐站**在本机把这些内容换掉或涂黑，只把处理过的版本交出去。
@@ -252,6 +253,7 @@ journalctl -u sanitized-data -f               # systemd 自己的 console 日志
 详细说明：
 
 - 安装 / 卸载 / 升级 / 数据位置 / 断网 / 排障：[docs/install-guide.md](docs/install-guide.md)
+- v1.5.7 发布说明（Windows 授权引导死锁修复；macOS 最新仍 1.5.6）：[docs/release-notes-v1.5.7.md](docs/release-notes-v1.5.7.md)
 - v1.2.2 发布说明（GTM 热修：CKA/GitHub 下载、DSH 工作台预热、macOS 重建；无 licensing）：[docs/release-notes-v1.2.2.md](docs/release-notes-v1.2.2.md)\n- v1.2.1 发布说明（P1 补丁：MCP elicitation/confirm_token、工具卡缩略图与最近 Job footer、install.ps1 自动 MCP 配置、工作台自动拉起；macOS 未重建）：[docs/release-notes-v1.2.1.md](docs/release-notes-v1.2.1.md)
 - v1.2.0 发布说明（MCP L2 产品体验：15 工具/资源/深链/DSH 工具卡与真实工作台 browser tab；身份证校验位异常兜底）：[docs/release-notes-v1.2.0.md](docs/release-notes-v1.2.0.md)
 - v1.1.3 发布说明（AI 换名版可读性/一致性、检测增强、YuNet 侧脸、日志/状态可观测性）：[docs/release-notes-v1.1.3.md](docs/release-notes-v1.1.3.md)

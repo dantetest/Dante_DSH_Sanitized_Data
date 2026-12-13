@@ -8,17 +8,17 @@
 <link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className += " js";</script>
 <title>数据隐站 FAQ · 本机脱敏、双出口、格式与边界</title>
-<meta name="description" content="数据隐站常见问题：文件是否上传、换名版/涂黑版、支持格式、OCR、PDF 真涂黑、敏感信息识别与边界。v1.5.6 · 2026-12-04。">
+<meta name="description" content="数据隐站常见问题：文件是否上传、换名版/涂黑版、支持格式、OCR、PDF 真涂黑、敏感信息识别与边界。v1.5.7 · 2026-12-10。">
 <link rel="canonical" href="https://sd.blctek.com/faq">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="数据隐站">
 <meta property="og:title" content="数据隐站 FAQ · 本机脱敏、双出口、格式与边界">
-<meta property="og:description" content="数据隐站常见问题：文件是否上传、换名版/涂黑版、支持格式、OCR、PDF 真涂黑、敏感信息识别与边界。v1.5.6 · 2026-12-04。">
+<meta property="og:description" content="数据隐站常见问题：文件是否上传、换名版/涂黑版、支持格式、OCR、PDF 真涂黑、敏感信息识别与边界。v1.5.7 · 2026-12-10。">
 <meta property="og:url" content="https://sd.blctek.com/faq">
 <meta property="og:image" content="https://sd.blctek.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="数据隐站 FAQ · 本机脱敏、双出口、格式与边界">
-<meta name="twitter:description" content="数据隐站常见问题：文件是否上传、换名版/涂黑版、支持格式、OCR、PDF 真涂黑、敏感信息识别与边界。v1.5.6 · 2026-12-04。">
+<meta name="twitter:description" content="数据隐站常见问题：文件是否上传、换名版/涂黑版、支持格式、OCR、PDF 真涂黑、敏感信息识别与边界。v1.5.7 · 2026-12-10。">
 <meta name="twitter:image" content="https://sd.blctek.com/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css">
@@ -29,7 +29,7 @@
 
 
 
-<script type="application/ld+json" data-geo-schema="auto">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sd.blctek.com/#organization","name":"四川步络骞科技有限公司","alternateName":["数据隐站","Sanitized_Data"],"url":"https://sd.blctek.com/","logo":"https://sd.blctek.com/og.png","description":"数据隐站 Sanitized_Data 的运营主体；产品是 Windows / macOS 本机文件脱敏软件。"},{"@type":"WebSite","@id":"https://sd.blctek.com/#website","url":"https://sd.blctek.com/","name":"数据隐站 Sanitized_Data","alternateName":["Sanitized_Data","数据隐站"],"publisher":{"@id":"https://sd.blctek.com/#organization"},"inLanguage":"zh-CN"},{"@type":"WebPage","@id":"https://sd.blctek.com/faq#webpage","url":"https://sd.blctek.com/faq","name":"数据隐站 FAQ · 本机脱敏、双出口、格式与边界","description":"数据隐站常见问题：文件是否上传、换名版/涂黑版、支持格式、OCR、PDF 真涂黑、敏感信息识别与边界。v1.5.6 · 2026-12-04。","inLanguage":"zh-CN","isPartOf":{"@id":"https://sd.blctek.com/#website"},"about":{"@id":"https://sd.blctek.com/#organization"},"breadcrumb":{"@id":"https://sd.blctek.com/faq#breadcrumb"},"mainEntity":{"@id":"https://sd.blctek.com/faq#faq"}},{"@type":"BreadcrumbList","@id":"https://sd.blctek.com/faq#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sd.blctek.com/"},{"@type":"ListItem","position":2,"name":"常见问题","item":"https://sd.blctek.com/faq"}]},{"@type":"FAQPage","@id":"https://sd.blctek.com/faq#faq","url":"https://sd.blctek.com/faq","name":"数据隐站 FAQ · 本机脱敏、双出口、格式与边界","mainEntity":[{"@type":"Question","name":"数据隐站是什么？","acceptedAnswer":{"@type":"Answer","text":"Windows / macOS 本机文件脱敏软件：把合同、病历、报表里的姓名、证件号、账号在本机替换或涂黑，再把处理过的版本交给 AI 或对方。文件不上传；附带本地 stdio MCP（16 个工具）。"}},{"@type":"Question","name":"文件会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。处理引擎只监听本机 127.0.0.1 或走本地 stdio，不发起外呼、不上传文件、不采集使用行为埋点；临时副本在退出时清理。处理链路零外呼；联网只发生在检查更新、下载更新和购买页，且不包含文件内容。"}},{"@type":"Question","name":"扫描件和图片里的字能识别吗？","acceptedAnswer":{"@type":"Answer","text":"能。扫描件先做离线 OCR 再走文本规则；图片做人脸、11 类证件、二维码 / 条形码、红色公章的检测，并剥离 EXIF / GPS。单页 OCR 约 2.1 秒。手写体、低分辨率、强倾斜扫描可能漏检，需要人工复核。"}},{"@type":"Question","name":"能保证 100% 不漏吗？","acceptedAnswer":{"@type":"Answer","text":"不能，我们也不做这种承诺。强侧脸、手写体、低分辨率扫描、遮挡、窗外景观、镜面反光都可能漏检；低置信项进「待确认」，导出前对成品复检。重要文件建议逐页复核，漏掉的用框选补漏或整图涂黑兜底。"}},{"@type":"Question","name":"换名版和涂黑版有什么区别？","acceptedAnswer":{"@type":"Answer","text":"换名版把敏感值换成可还原代号，版式与语义保留，适合给 AI 读；涂黑版是破坏性重写，黑条下面没有字，不可还原，适合外发。两种出口在导出前都对成品再检测，原文残留就拦下。"}},{"@type":"Question","name":"换名版怎么还原？","acceptedAnswer":{"@type":"Answer","text":"在回件还原页导入 AI 交回的文件，按导出时保存的映射把假名换回真名，支持 Word、Excel、PPT、PDF 文本层和图片 OCR。映射库只存本机；还原报告可能含真值，不要回传云端。"}},{"@type":"Question","name":"PDF 涂黑后还能恢复吗？","acceptedAnswer":{"@type":"Answer","text":"涂黑版是真删除：文本层内容被删掉后整页重写，复制粘贴拿不到原文，正常手段不能恢复。判断一个 PDF 是否真涂黑，可以复制涂黑处看是否还有字，再看文档属性与附件是否残留。"}},{"@type":"Question","name":"支持哪些文件格式？","acceptedAnswer":{"@type":"Answer","text":"PDF（含 OCR）、Word .docx、Excel .xlsx / .xlsm、图片、正射 TIF、TXT / CSV / TSV；OBJ / PLY / GLB / STL 只做有限清理（文本清理与 OBJ / PLY 顶点平移，不含贴图与倾斜摄影主产物）。不支持老版 Office、压缩包整包与 .pptx。"}},{"@type":"Question","name":"PDF 里的附件、批注、表单会处理吗？","acceptedAnswer":{"@type":"Answer","text":"默认剥离 PDF 附件、批注、表单与 JS，导出前对成品再检测，残留就告警或拦截。若显式选择保留附件，系统会写警告，保留后的内容由你负责。"}},{"@type":"Question","name":"能自动识别哪些敏感信息？","acceptedAnswer":{"@type":"Answer","text":"姓名、身份证号、手机号、地址、银行账号、金额、案号、病历号、快递单号、VIN、IMEI / SN、MAC / IP 等文本实体；人脸、11 类证件、二维码 / 条形码、红色公章；以及文件元数据（作者、GPS、EXIF）。本机 8 套规则包、114 条规则。"}}],"isPartOf":{"@id":"https://sd.blctek.com/#website"}}]}</script>
+<script type="application/ld+json" data-geo-schema="auto">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sd.blctek.com/#organization","name":"四川步络骞科技有限公司","alternateName":["数据隐站","Sanitized_Data"],"url":"https://sd.blctek.com/","logo":"https://sd.blctek.com/og.png","description":"数据隐站 Sanitized_Data 的运营主体；产品是 Windows / macOS 本机文件脱敏软件。"},{"@type":"WebSite","@id":"https://sd.blctek.com/#website","url":"https://sd.blctek.com/","name":"数据隐站 Sanitized_Data","alternateName":["Sanitized_Data","数据隐站"],"publisher":{"@id":"https://sd.blctek.com/#organization"},"inLanguage":"zh-CN"},{"@type":"WebPage","@id":"https://sd.blctek.com/faq#webpage","url":"https://sd.blctek.com/faq","name":"数据隐站 FAQ · 本机脱敏、双出口、格式与边界","description":"数据隐站常见问题：文件是否上传、换名版/涂黑版、支持格式、OCR、PDF 真涂黑、敏感信息识别与边界。v1.5.7 · 2026-12-10。","inLanguage":"zh-CN","isPartOf":{"@id":"https://sd.blctek.com/#website"},"about":{"@id":"https://sd.blctek.com/#organization"},"breadcrumb":{"@id":"https://sd.blctek.com/faq#breadcrumb"},"mainEntity":{"@id":"https://sd.blctek.com/faq#faq"}},{"@type":"BreadcrumbList","@id":"https://sd.blctek.com/faq#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://sd.blctek.com/"},{"@type":"ListItem","position":2,"name":"常见问题","item":"https://sd.blctek.com/faq"}]},{"@type":"FAQPage","@id":"https://sd.blctek.com/faq#faq","url":"https://sd.blctek.com/faq","name":"数据隐站 FAQ · 本机脱敏、双出口、格式与边界","mainEntity":[{"@type":"Question","name":"数据隐站是什么？","acceptedAnswer":{"@type":"Answer","text":"Windows / macOS 本机文件脱敏软件：把合同、病历、报表里的姓名、证件号、账号在本机替换或涂黑，再把处理过的版本交给 AI 或对方。文件不上传；附带本地 stdio MCP（16 个工具）。"}},{"@type":"Question","name":"文件会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。处理引擎只监听本机 127.0.0.1 或走本地 stdio，不发起外呼、不上传文件、不采集使用行为埋点；临时副本在退出时清理。处理链路零外呼；联网只发生在检查更新、下载更新和购买页，且不包含文件内容。"}},{"@type":"Question","name":"扫描件和图片里的字能识别吗？","acceptedAnswer":{"@type":"Answer","text":"能。扫描件先做离线 OCR 再走文本规则；图片做人脸、11 类证件、二维码 / 条形码、红色公章的检测，并剥离 EXIF / GPS。单页 OCR 约 2.1 秒。手写体、低分辨率、强倾斜扫描可能漏检，需要人工复核。"}},{"@type":"Question","name":"能保证 100% 不漏吗？","acceptedAnswer":{"@type":"Answer","text":"不能，我们也不做这种承诺。强侧脸、手写体、低分辨率扫描、遮挡、窗外景观、镜面反光都可能漏检；低置信项进「待确认」，导出前对成品复检。重要文件建议逐页复核，漏掉的用框选补漏或整图涂黑兜底。"}},{"@type":"Question","name":"换名版和涂黑版有什么区别？","acceptedAnswer":{"@type":"Answer","text":"换名版把敏感值换成可还原代号，版式与语义保留，适合给 AI 读；涂黑版是破坏性重写，黑条下面没有字，不可还原，适合外发。两种出口在导出前都对成品再检测，原文残留就拦下。"}},{"@type":"Question","name":"换名版怎么还原？","acceptedAnswer":{"@type":"Answer","text":"在回件还原页导入 AI 交回的文件，按导出时保存的映射把假名换回真名，支持 Word、Excel、PPT、PDF 文本层和图片 OCR。映射库只存本机；还原报告可能含真值，不要回传云端。"}},{"@type":"Question","name":"PDF 涂黑后还能恢复吗？","acceptedAnswer":{"@type":"Answer","text":"涂黑版是真删除：文本层内容被删掉后整页重写，复制粘贴拿不到原文，正常手段不能恢复。判断一个 PDF 是否真涂黑，可以复制涂黑处看是否还有字，再看文档属性与附件是否残留。"}},{"@type":"Question","name":"支持哪些文件格式？","acceptedAnswer":{"@type":"Answer","text":"PDF（含 OCR）、Word .docx、Excel .xlsx / .xlsm、图片、正射 TIF、TXT / CSV / TSV；OBJ / PLY / GLB / STL 只做有限清理（文本清理与 OBJ / PLY 顶点平移，不含贴图与倾斜摄影主产物）。不支持老版 Office、压缩包整包与 .pptx。"}},{"@type":"Question","name":"PDF 里的附件、批注、表单会处理吗？","acceptedAnswer":{"@type":"Answer","text":"默认剥离 PDF 附件、批注、表单与 JS，导出前对成品再检测，残留就告警或拦截。若显式选择保留附件，系统会写警告，保留后的内容由你负责。"}},{"@type":"Question","name":"能自动识别哪些敏感信息？","acceptedAnswer":{"@type":"Answer","text":"姓名、身份证号、手机号、地址、银行账号、金额、案号、病历号、快递单号、VIN、IMEI / SN、MAC / IP 等文本实体；人脸、11 类证件、二维码 / 条形码、红色公章；以及文件元数据（作者、GPS、EXIF）。本机 8 套规则包、114 条规则。"}}],"isPartOf":{"@id":"https://sd.blctek.com/#website"}}]}</script>
 </head>
 <body class="v5">
 <a class="skip" href="#main">跳到正文</a>
@@ -76,7 +76,7 @@
       <div class="page-hero__cell"><div class="k mono">问题</div><div class="v"><em>10</em>个</div></div>
       <div class="page-hero__cell"><div class="k mono">规则包</div><div class="v"><em>8</em>套 · 114 条规则</div></div>
       <div class="page-hero__cell"><div class="k mono">MCP 工具</div><div class="v"><em>16</em>个 · 本机 stdio</div></div>
-      <div class="page-hero__cell"><div class="k mono">当前版本</div><div class="v">v1.5.6 · 2026-12-04</div></div>
+      <div class="page-hero__cell"><div class="k mono">当前版本</div><div class="v">v1.5.7 · 2026-12-10</div></div>
     </div>
   </div>
 </header>
@@ -207,7 +207,7 @@
           <rect x="7" y="18" width="9" height="3" rx="1.5" fill="#F2EFE6" opacity=".55"/>
           <circle cx="24" cy="23.5" r="2.9" fill="#C8FF3D"/>
         </svg>
-        <p class="footer__tag">文件在本机处理，名字不出这台机器。<br>Windows / macOS 文件脱敏软件，v1.5.6。</p>
+        <p class="footer__tag">文件在本机处理，名字不出这台机器。<br>Windows / macOS 文件脱敏软件，v1.5.7。</p>
         <a class="btn btn--ghost btn--sm" href="/download">获取桌面版</a>
       </div>
       <div class="footer__col"><h4 class="mono">产品</h4><a href="/#pipeline">处理链路</a><a href="/#exits">两个出口</a><a href="/#formats">支持格式</a><a href="/pricing">价格</a></div>
@@ -224,9 +224,9 @@
       <a href="/cases">案例</a>
     </div>
     <div class="footer__bottom mono">
-      <span>SANITIZED_DATA v1.5.6 · 四川步络骞科技有限公司</span>
+      <span>SANITIZED_DATA v1.5.7 · 四川步络骞科技有限公司</span>
       <span>蜀ICP备19033433号 · 川B2-20261782 · contact@blctek.com</span>
-      <span>最后更新 2026-12-04</span>
+      <span>最后更新 2026-12-10</span>
     </div>
   </div>
 </footer>

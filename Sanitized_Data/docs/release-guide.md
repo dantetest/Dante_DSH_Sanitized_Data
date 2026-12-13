@@ -126,11 +126,25 @@ git push origin refs/tags/vX.Y.Z
 
 ## 7. 更新用户可访问的下载页
 
-- `app/web/download.html`：版本号、文件名、Release 链接、体积
-- `app/web/download.html` 的**兜底直链**：四个 `<a id="...Link" href="/updates/...">` 与静态体积
-  （JS 被禁用或 `/updates/latest.json` 不可用时，用户仍能直接下载；发版时必须同步更新文件名/大小）
-- 首页/MCP 页底部版本
-- `README` 的“当前版本”“产物”“发布说明”链接
+> ⚠️ 单平台发版（如 1.5.7 只发 Windows）时，Windows 与 macOS 的版本会不同；
+> 必须按 `latest.json` **逐平台**同步，不能整页一刀切。
+
+- `app/web/download.html` 的**静态兜底直链**（最容易漏）：
+  - 四个 `<a id="installerLink|portableLink|macarmLink|macx64Link" href="/updates/...">`
+  - 四个文件名 `installerName|portableName|macarmName|macx64Name`
+  - 四个静态体积 `installerSize|portableSize|macarmSize|macx64Size`
+  - 版本角标 `dlVersion`、页脚 `vX.Y.Z`、JS `catch` 里的兜底版本号
+  - 含义：JS 被禁用 / 脚本被拦截 / `latest.json` 加载失败 / 右键复制链接时，用户仍拿到正确版本。
+- 版本号、更新日志、README、`docs/release-notes-vX.Y.Z.md`、首页/MCP 页底部版本。
+- **发版前必须跑**（HTML vs 最新 manifest 逐项对比，替代人工检查）：
+
+```bash
+cd Sanitized_Data
+python deploy/check_download_page.py
+```
+
+> 长期方向：用 `/dl/win`、`/dl/mac-arm64` 这类稳定入口（服务端读 manifest 302）替代硬编码，
+> 发版只需更新 manifest；在 `/dl` 上线前，先以上述检查脚本兜底。
 
 用户打开 `/download` 就能拿到新包；这是当前的“推送”入口。
 
