@@ -181,3 +181,21 @@ base64 -i AuthKey_XXXXXXXXXX.p8 | tr -d '\n' | pbcopy
 2. 注册 Apple Developer Program（¥688/年）。
 3. 按 §2、§3 生成 `.p12` 与 `.p8`，按 §4 填好 7 个 GitHub Secrets。
 4. 告诉我“账号/Secrets 已就绪”，我改 CI、出包、公证、验收并上线。
+
+---
+
+## 10. CI 准备状态（2026-12-14 已测试）
+
+- `.github/workflows/build-macos.yml` 已改好（矩阵双架构）：
+  - 有 `MACOS_CERT_P12_BASE64` → Developer ID 签名 + `notarytool` 公证 + `stapler` + `spctl` 验证；
+  - 无 → 自动回退 ad-hoc（测试包不阻塞）；
+  - DMG staging 增加 `Applications` 快捷方式 + `首次打开说明.txt`。
+- **ad-hoc 路径已实测通过**：GitHub Actions run `49269524536`（分支 `mac-notarize-prep`）——
+  `macOS (arm64)` / `macOS (x64)` 均 success；签名步骤走 ad-hoc；新 DMG 打包成功；挂载→启动→health 冒烟通过。
+- 尚未执行的部分：Developer ID 签名 + 公证（等 §4 的 7 个 Secrets 配好即可跑）。
+- 拿到 Secrets 后的下一步：
+  1. 我推送当前分支并触发 workflow → 看 `notarytool` 结果；若 Rejected 自动拉日志修嵌套签名；
+  2. 验证 `stapler validate`、`spctl accepted`、`codesign Authority=Developer ID`；
+  3. 决定版本号（建议 1.5.8，Windows+macOS 统一或 mac-only），上传 OpenList、更新 manifest/下载页、`deploy/check_download_page.py` 校验；
+  4. 用一台干净 Mac 从浏览器下载新 DMG 验证“双击即开”。
+

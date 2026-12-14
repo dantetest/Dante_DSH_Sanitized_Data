@@ -123,4 +123,6 @@ open /Applications/Sanitized_Data.app
 - 生产 macOS 最新：**1.5.6**（arm64 / x64 DMG，ad-hoc 签名、未公证）。
 - 立即可用：按 §2 步骤放行；或使用 §2 的 curl 命令。
 - 站点指引已补充（`/download`、`/faq`、`docs/install-guide.md`、`README`）。
+- CI 已预留 Developer ID 签名/公证流程并跑通 ad-hoc 回退路径（GitHub Actions run 49269524536；新 DMG 含 Applications 快捷方式 + 首次打开说明）；
+  办理步骤与 Secrets 清单见 [macos-signing-setup.md](macos-signing-setup.md)。
 - 待决策：是否申请 Apple Developer Program（¥688/年）并做 Developer ID 签名 + 公证；确定后可按 §5 接入 CI，并在下一版 macOS 构建中交付“双击即开”的 DMG。
