@@ -112,6 +112,17 @@
       </div>
     </div>
 
+    <details class="mac-first-open" open style="margin:18px 0 6px;border:1px solid rgba(242,239,230,.16);border-radius:10px;padding:14px 18px;background:rgba(242,239,230,.04)">
+      <summary style="cursor:pointer;font-weight:600;color:#F2EFE6">macOS 首次打开提示「未打开 Sanitized_Data / Apple 无法验证」？点这里看处理步骤</summary>
+      <div class="muted" style="margin-top:10px;line-height:1.8">
+        <p>这是 macOS 对<strong>尚未经过 Apple 公证</strong>的第三方应用的默认拦截，<strong>不是安装包损坏</strong>。按下面任一方式放行即可（只需做一次）：</p>
+        <p style="margin:6px 0"><strong>1.</strong> 把 <code>Sanitized_Data.app</code> 拖进「应用程序」文件夹。</p>
+        <p style="margin:6px 0"><strong>2.</strong> 双击 App，弹窗点「完成」；打开「系统设置 → 隐私与安全性」，往下滚到「安全性」，点 <strong>「仍要打开」</strong> → 输入开机密码 / Touch ID → 再点「打开」。</p>
+        <p style="margin:6px 0"><strong>3.</strong> 找不到「仍要打开」：打开「终端」，执行 <code>xattr -dr com.apple.quarantine /Applications/Sanitized_Data.app</code> 后重新打开；macOS 13/14 也可以右键 App →「打开」→「仍要打开」。</p>
+        <p>芯片选择：Apple 芯片（M 系列）下载 <strong>arm64</strong>，Intel 下载 <strong>x64</strong>；终端执行 <code>uname -m</code> 可确认。首次放行后系统会记住，之后可直接双击；我们正在推进 Apple 签名与公证，后续版本将不再提示。</p>
+      </div>
+    </details>
+
     <table class="spec">
       <tr><th>SHA-256</th><td>
         <div><code id="installerSha">以服务器返回为准</code> · 安装包</div>

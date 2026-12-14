@@ -14,6 +14,7 @@
 |---|---|---|---|
 | **Windows 安装包（推荐）** | 绝大多数 Windows 用户 | 不需要（运行时已打包） | `%LOCALAPPDATA%\Sanitized_Data` |
 | **Windows 绿色版** | 不想安装、便携使用、受限电脑 | 不需要（运行时已打包） | `%LOCALAPPDATA%\Sanitized_Data` |
+| **macOS DMG（arm64 / x64）** | Mac 用户（当前最新 1.5.6；ad-hoc 签名，未 Apple 公证） | 不需要（运行时已打包） | `~/Library/Application Support/Sanitized_Data` |
 | **源码运行** | Linux / macOS / 服务器部署 / 开发排查 | 需要 Python 3.10+ | 项目目录下的 `data/` |
 
 ---
@@ -61,6 +62,29 @@ Sanitized_Data_Setup_1.2.2_x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CUR
 3. 数据仍然落在 `%LOCALAPPDATA%\Sanitized_Data`（与安装版共用），所以绿色版可以整体移动/复制而不丢数据；卸载 = 直接删除解压目录（数据目录按 §5 处理）。
 
 > 绿色版没有开始菜单/卸载项；首次运行 SmartScreen 提示的处理见 §8。
+
+---
+
+## 2.5 安装（macOS DMG，当前最新 1.5.6）
+
+> 版本说明：1.5.7 只发布 Windows；macOS 最新仍为 **1.5.6**。Mac 上请下载对应架构 DMG：
+> Apple 芯片（M 系列）→ `Sanitized_Data-1.5.6-arm64.dmg`；Intel → `Sanitized_Data-1.5.6-x64.dmg`。
+> 终端 `uname -m` 可查看芯片（`arm64` / `x86_64`）。
+
+1. 打开 DMG，把 `Sanitized_Data.app` 拖入「应用程序」。
+2. 双击 App。若出现 **「未打开 Sanitized_Data — Apple 无法验证…」**：这是 macOS 对未公证应用的默认拦截，
+   **不是安装包损坏**。点「完成」→ 打开「系统设置 → 隐私与安全性」→ 往下滚到「安全性」→
+   点「仍要打开」→ 输入开机密码 / Touch ID → 再点「打开」。
+3. 找不到「仍要打开」时：打开「终端」，执行
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Sanitized_Data.app
+   open /Applications/Sanitized_Data.app
+   ```
+   macOS 13 / 14 也可以右键 App →「打开」→「仍要打开」。
+4. 首次放行后系统会记住，之后可直接双击。数据目录：`~/Library/Application Support/Sanitized_Data`。
+5. 专业说明：当前 macOS 包是 **ad-hoc 签名、未做 Apple 开发者签名与公证**（需要 Apple Developer Program 账号）；
+   我们正在推进正式公证。不要为此关闭系统级 Gatekeeper（`spctl --master-disable` 不安全）。
+   详见 [macOS 首次打开与公证方案](ops/macos-gatekeeper-notarization.md)。
 
 ---
 
@@ -183,6 +207,9 @@ Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Sanitized_Data"
 | 现象 | 可能原因 | 处理 |
 |---|---|---|
 | SmartScreen 提示「Windows 已保护你的电脑」/「未知发布者」 | v1.2.2 **未做代码签名** | 点「更多信息」→「仍要运行」；先核对发布页 SHA-256。正式签名在后续版本 |
+| macOS 提示「未打开 Sanitized_Data / Apple 无法验证」 | macOS 下载隔离 + **ad-hoc 签名、未 Apple 公证**（非安装包损坏） | 系统设置 → 隐私与安全性 → 仍要打开；或 `xattr -dr com.apple.quarantine /Applications/Sanitized_Data.app`；详见 §2.5 |
+| macOS 提示「已损坏，无法打开」 | 下载隔离属性 / 拷贝不完整 | 先重新下载并核对 DMG SHA-256；再执行 `xattr -dr com.apple.quarantine /Applications/Sanitized_Data.app` |
+| macOS 双击无反应 / 闪退，且芯片不对 | 下错架构（arm64 / x64） | `uname -m` 确认芯片；Apple 芯片用 arm64，Intel 用 x64 |
 | 杀软报毒/拦截 | PyInstaller 打包程序常见误报 | 添加信任/白名单；核对 SHA-256；必要时提交误报申诉 |
 | 双击安装包没反应 | 安装包不完整 / 被拦截 | 核对 SHA-256 后重新下载；看 Windows 事件/杀软记录 |
 | 启动后没有独立窗口，开了浏览器 | WebView2 缺失或安装失败 | 属预期兜底，功能完全一样；想要独立窗口可手动安装 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。此模式下没有主窗口，退出需在任务管理器结束 `Sanitized_Data.exe`（或先补装 WebView2） |

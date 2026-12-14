@@ -4,6 +4,7 @@
 
 > 当前版本 **v1.5.7**（2026-12-10）· Windows 桌面安装包 / 绿色版 / 源码运行 · V5 深色前端
 > 说明：v1.5.7 为 Windows-only 补丁（授权引导死锁）；macOS 最新仍为 v1.5.6。
+> macOS 首次打开提示「未打开 / Apple 无法验证」：当前 macOS 包为 ad-hoc 签名、未做 Apple 公证（需要 Apple Developer Program 账号），按 [macOS 首次打开与公证方案](docs/ops/macos-gatekeeper-notarization.md) 放行一次即可；不是安装包损坏。
 > 优先看：[安装与卸载指南](docs/install-guide.md) · [v1.5.7 发布说明](docs/release-notes-v1.5.7.md) · [发布与推送指南](docs/release-guide.md)
 
 律师、医生、财务要把文件喂给豆包 / Kimi / WorkBuddy，但文件里有当事人姓名、身份证号、病历号、客户账号。
