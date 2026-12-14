@@ -75,6 +75,10 @@ open /Applications/Sanitized_Data.app
 
 ## 5. 如果走方案 C：落地清单
 
+> 一步一步的账号注册、证书/API Key 生成、GitHub Secrets 名称与填法：
+> 见 [macOS Apple 签名 + 公证 · 办理与落地方案](macos-signing-setup.md)。
+> CI 已预留条件签名/公证流程（未配置 Secrets 时自动回退 ad-hoc，不阻塞测试构建）。
+
 1. **账号**：注册 Apple Developer Program（个人或组织）。
    - 个人：Apple ID + 实名，约 1–3 天；签名显示个人姓名。
    - 组织：需 D-U-N-S 编号/公司资质，可能 1–2 周；签名显示公司名，更适合 B 端。
